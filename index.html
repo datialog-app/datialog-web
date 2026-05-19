@@ -621,6 +621,7 @@ nav {
     <a href="#pricing">☕ Ko-fi</a>
     <a href="#videos">Demo</a>
     <a href="#requirements" data-i="nav_req">Requisitos</a>
+    <a href="#pypi" data-i="nav_pypi">Python</a>
     <div class="lang-sw">
       <button class="lang-btn active" onclick="setLang('es')">ES</button>
       <button class="lang-btn" onclick="setLang('en')">EN</button>
@@ -961,6 +962,79 @@ nav {
 </section>
 
 <!-- Disclaimer -->
+<!-- PYPI SECTION -->
+<section id="pypi" style="padding:80px;background:#0d1b35;border-top:1px solid rgba(255,255,255,.06)">
+  <div style="max-width:900px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="badge" style="display:inline-block;margin-bottom:16px">🐍 Python Package</div>
+      <h2 style="font-family:var(--serif);font-size:36px;font-style:italic;color:var(--white);margin-bottom:12px" id="pypi-title">Instala Datialog con pip</h2>
+      <p style="color:var(--muted);font-size:16px;max-width:600px;margin:0 auto" id="pypi-sub">Si ya tienes Python instalado, puedes lanzar Datialog en una sola línea. Funciona con modelos locales vía Ollama (sin internet, tus datos no salen) o con APIs externas como Groq, OpenAI o Anthropic.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:40px">
+      <!-- Install -->
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
+        <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px" id="pypi-step1-label">Paso 1 — Instalar</div>
+        <div style="background:#060e1a;border-radius:10px;padding:16px;font-family:var(--mono);font-size:14px;color:#a5f3fc;position:relative">
+          pip install datialog
+          <button onclick="navigator.clipboard.writeText('pip install datialog')" style="position:absolute;right:12px;top:12px;background:rgba(255,255,255,.08);border:none;border-radius:6px;padding:4px 10px;color:var(--muted);font-size:11px;cursor:pointer">Copy</button>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:12px" id="pypi-step1-desc">Compatible con Python 3.10–3.13 en Windows. Para modelos locales instala también <a href="https://ollama.com" target="_blank" style="color:var(--accent)">Ollama</a>.</p>
+      </div>
+
+      <!-- Launch -->
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
+        <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px" id="pypi-step2-label">Paso 2 — Lanzar</div>
+        <div style="background:#060e1a;border-radius:10px;padding:16px;font-family:var(--mono);font-size:14px;color:#a5f3fc;position:relative">
+          datialog
+          <button onclick="navigator.clipboard.writeText('datialog')" style="position:absolute;right:12px;top:12px;background:rgba(255,255,255,.08);border:none;border-radius:6px;padding:4px 10px;color:var(--muted);font-size:11px;cursor:pointer">Copy</button>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:12px" id="pypi-step2-desc">Se abre el navegador automáticamente y aparece un icono en la bandeja del sistema.</p>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:24px;margin-bottom:32px">
+      <div style="font-size:12px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px" id="pypi-opts-label">Opciones adicionales</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div style="background:#060e1a;border-radius:8px;padding:12px">
+          <div style="font-family:var(--mono);font-size:12px;color:#a5f3fc">datialog --port 9090</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pypi-opt1">Puerto personalizado</div>
+        </div>
+        <div style="background:#060e1a;border-radius:8px;padding:12px">
+          <div style="font-family:var(--mono);font-size:12px;color:#a5f3fc">datialog --no-tray</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pypi-opt2">Sin icono en bandeja</div>
+        </div>
+        <div style="background:#060e1a;border-radius:8px;padding:12px">
+          <div style="font-family:var(--mono);font-size:12px;color:#a5f3fc">datialog --version</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pypi-opt3">Ver versión</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Requirements note -->
+    <div style="background:rgba(30,77,183,.08);border:1px solid rgba(30,77,183,.2);border-radius:12px;padding:20px 24px;margin-bottom:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1;min-width:200px">
+        <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px" id="pypi-req-local-label">Modelos locales (recomendado)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7" id="pypi-req-local">Instala <strong style="color:var(--white)">Ollama</strong> + modelo (ej. qwen2.5-coder:3b). Tus datos no salen del ordenador. Gratis y sin límites.</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div style="font-size:12px;font-family:var(--mono);color:#10b981;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px" id="pypi-req-api-label">APIs externas (más velocidad)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7" id="pypi-req-api">Conecta con <strong style="color:var(--white)">Groq</strong> (gratuito), OpenAI o Anthropic introduciendo tu API key en la app. Las consultas y contexto de datos se envían a sus servidores.</div>
+      </div>
+    </div>
+
+    <!-- PyPI badge + comparison -->
+    <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap">
+      <a href="https://pypi.org/project/datialog/" target="_blank" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 20px;text-decoration:none;color:var(--white);font-size:14px;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.05)'">
+        <span style="font-size:20px">📦</span>
+        <span>pypi.org/project/datialog</span>
+      </a>
+      <div style="color:var(--muted);font-size:13px" id="pypi-note">Gratuito · Sin registro · Código protegido con Cython</div>
+    </div>
+  </div>
+</section>
+
 <section style="padding:40px 80px;background:#060e1a;border-top:1px solid rgba(255,255,255,.06)">
   <div style="max-width:800px;margin:0 auto;text-align:center">
     <p style="font-size:12px;color:#4a5568;line-height:1.8" id="disclaimer-text">
@@ -984,7 +1058,7 @@ nav {
 <script>
 const T = {
   es: {
-    nav_features: 'Funcionalidades', nav_how: 'Cómo funciona', nav_pricing: 'Precios',
+    nav_features: 'Funcionalidades', nav_how: 'Cómo funciona', nav_pricing: 'Precios', nav_pypi: 'Python',
     nav_req: 'Requisitos', nav_cta: 'Descargar →',
     badge: 'IA local · Tus datos nunca salen',
     h1_line1: 'Habla con', h1_line2: 'tus datos.', h1_em: 'En español.',
@@ -1054,7 +1128,7 @@ const T = {
     chat_placeholder: 'Escribe una pregunta sobre tus datos…', chat_code_label: 'Datialog · Código generado',
   },
   en: {
-    nav_features: 'Features', nav_how: 'How it works', nav_pricing: 'Pricing',
+    nav_features: 'Features', nav_how: 'How it works', nav_pricing: 'Pricing', nav_pypi: 'Python',
     nav_req: 'Requirements', nav_cta: 'Download →',
     badge: 'Local AI · Your data never leaves',
     h1_line1: 'Talk to', h1_line2: 'your data.', h1_em: 'In plain English.',
@@ -1184,7 +1258,36 @@ function applyTranslations() {
   const _el_h1_em = document.getElementById('h1-em'); if(_el_h1_em) _el_h1_em.textContent = t.h1_em || '';
   const _taglineEl = document.getElementById('tagline'); if(_taglineEl) _taglineEl.innerHTML = t.tagline || '';
   const _el_cta_buy = document.getElementById('cta-buy'); if(_el_cta_buy) _el_cta_buy.textContent = t.cta_buy || '';
-  const _el_nav_cta_btn = document.getElementById('nav-cta-btn'); if(_el_nav_cta_btn) _el_nav_cta_btn.textContent = (lang === 'en' ? '⬇ Download' : '⬇ Descargar');
+  const _el_nav_cta_btn = document.getElementById('nav-cta-btn');
+  const pypiTexts = {
+    es: {
+      title: 'Instala Datialog con pip',
+      sub: 'Si ya tienes Python instalado, puedes lanzar Datialog en una sola línea. Funciona con modelos locales vía Ollama (sin internet, tus datos no salen) o con APIs externas como Groq, OpenAI o Anthropic.',
+      step1: 'Paso 1 — Instalar', step1desc: 'Compatible con Python 3.10–3.13 en Windows. Para modelos locales, instala también <a href="https://ollama.com" target="_blank" style="color:var(--accent)">Ollama</a>.',
+      step2: 'Paso 2 — Lanzar', step2desc: 'Se abre el navegador automáticamente y aparece un icono en la bandeja del sistema.',
+      opts: 'Opciones adicionales', opt1: 'Puerto personalizado', opt2: 'Sin icono en bandeja', opt3: 'Ver versión',
+      note: 'Gratuito · Sin registro · Código protegido con Cython'
+    },
+    en: {
+      title: 'Install Datialog with pip',
+      sub: 'If you already have Python installed, you can launch Datialog in one line. Works with local models via Ollama (offline, your data never leaves) or external APIs like Groq, OpenAI or Anthropic.',
+      step1: 'Step 1 — Install', step1desc: 'Compatible with Python 3.10–3.13 on Windows. For local models, also install <a href="https://ollama.com" target="_blank" style="color:var(--accent)">Ollama</a>.',
+      step2: 'Step 2 — Launch', step2desc: 'Browser opens automatically and a tray icon appears in the system tray.',
+      opts: 'Additional options', opt1: 'Custom port', opt2: 'No tray icon', opt3: 'Show version',
+      note: 'Free · No registration · Code protected with Cython'
+    }
+  };
+  const pt = pypiTexts[lang] || pypiTexts.es;
+  const _setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  _setEl('pypi-title', pt.title); _setEl('pypi-sub', pt.sub);
+  _setEl('pypi-step1-label', pt.step1); _setEl('pypi-step1-desc', pt.step1desc);
+  _setEl('pypi-step2-label', pt.step2); _setEl('pypi-step2-desc', pt.step2desc);
+  _setEl('pypi-opts-label', pt.opts); _setEl('pypi-opt1', pt.opt1); _setEl('pypi-opt2', pt.opt2); _setEl('pypi-opt3', pt.opt3);
+  _setEl('pypi-note', pt.note);
+  _setEl('pypi-req-local-label', lang === 'en' ? 'Local models (recommended)' : 'Modelos locales (recomendado)');
+  _setEl('pypi-req-local', lang === 'en' ? 'Install Ollama + a model (e.g. qwen2.5-coder:3b). Your data never leaves your machine. Free and unlimited.' : 'Instala Ollama + modelo (ej. qwen2.5-coder:3b). Tus datos no salen del ordenador. Gratis y sin límites.');
+  _setEl('pypi-req-api-label', lang === 'en' ? 'External APIs (faster)' : 'APIs externas (más velocidad)');
+  _setEl('pypi-req-api', lang === 'en' ? 'Connect Groq (free), OpenAI or Anthropic by entering your API key in the app. Queries and data context are sent to their servers.' : 'Conecta con Groq (gratuito), OpenAI o Anthropic introduciendo tu API key en la app. Las consultas y contexto de datos se envían a sus servidores.'); if(_el_nav_cta_btn) _el_nav_cta_btn.textContent = (lang === 'en' ? '⬇ Download' : '⬇ Descargar');
   const _el_cta_how = document.getElementById('cta-how'); if(_el_cta_how) _el_cta_how.textContent = t.cta_how || '';
   const _el_trust1 = document.getElementById('trust1'); if(_el_trust1) _el_trust1.textContent = t.trust1 || '';
   const _el_trust2 = document.getElementById('trust2'); if(_el_trust2) _el_trust2.textContent = t.trust2 || '';
