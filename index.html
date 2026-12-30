@@ -3,1388 +3,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Datialog — Natural AI Data Explorer</title>
+<title>Datialog · Habla con tus datos</title>
+<meta name="description" content="Datialog: análisis de datos en lenguaje natural, 100 % local, gratis y sin registro. Estadística, gráficos y machine learning con código Python visible. Español, English, Français.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<meta property="og:title" content="Datialog · Habla con tus datos">
+<meta property="og:description" content="Análisis de datos en lenguaje natural, 100 % local, gratis y sin registro.">
+<meta property="og:image" content="https://datialog.app/assets/media/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --navy: #0a1628;
-  --blue: #1e4db7;
-  --blue-lt: #2f65d4;
-  --accent: #4f8ef7;
-  --gold: #c9a84c;
-  --cream: #f8f5ee;
-  --white: #ffffff;
-  --muted: #8896b0;
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'DM Sans', sans-serif;
-  --mono: 'DM Mono', monospace;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#edf1f9;--bg2:#e2eaf6;--card:#fff;--ink:#0d1b35;--ink2:#3c4e70;--muted:#6b7a96;--acc:#1e4db7;--acc2:#2f65d4;--acc-lt:#dce8ff;--line:#cfd9ec;
+--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(237,241,249,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.logo{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo img{width:30px;height:30px;border-radius:7px}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--acc)}
+.langs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.langs button{border:0;background:transparent;padding:6px 10px;font:600 12px var(--sans);color:var(--ink2);cursor:pointer}
+.langs button.on{background:var(--acc);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:13px 22px;font:600 15px var(--sans);text-decoration:none;cursor:pointer;border:0}
+.btn-p{background:var(--acc);color:#fff;box-shadow:0 6px 18px rgba(30,77,183,.25)}
+.btn-p:hover{background:var(--acc2)}
+.btn-s{background:#fff;color:var(--acc);border:1px solid var(--line)}
+.btn-sm{padding:9px 16px;font-size:13px}
+/* hero */
+.hero{padding:72px 0 56px;background:radial-gradient(ellipse 60% 70% at 85% 10%,#d6e3ff 0,transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,#dde8fb 0,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.kicker{font:600 13px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h1{font-family:var(--serif);font-style:italic;font-weight:600;font-size:64px;line-height:1.05;letter-spacing:-.5px;margin-bottom:20px}
+.lead{font-size:19px;color:var(--ink2);margin-bottom:26px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500;color:var(--acc)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.shot{border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(13,27,53,.18);width:100%;height:auto;display:block;background:#fff}
+/* sections */
+section{padding:84px 0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:40px;line-height:1.15;letter-spacing:-.5px;font-weight:700;margin-bottom:14px}
+.sub{font-size:18px;color:var(--ink2);max-width:680px;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.alt .card{background:var(--bg)}
+.card .bar{width:40px;height:5px;border-radius:3px;background:var(--acc);margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--ink2)}
+code,.mono{font-family:var(--mono);font-size:.9em}
+.ex{display:block;margin-top:12px;background:var(--acc-lt);color:var(--acc);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:13px}
+/* video */
+.video{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(13,27,53,.15);background:#000}
+.video video{width:100%;display:block}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.gal figure{margin:0}
+.gal figcaption{font-size:14px;color:var(--ink2);margin-top:12px}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--ink2)}
+/* privacy band */
+.band{background:var(--ink);color:#fff}
+.band h2{color:#fff}
+.band .sub{color:#b9c6e0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat b{display:block;font-size:44px;line-height:1.1;color:#8fb2ff}
+.stat span{font-size:14px;color:#b9c6e0}
+/* tables */
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg2);font-weight:600}
+tr:last-child td{border-bottom:0}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.docs a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-decoration:none;color:var(--ink);font-weight:600;margin-bottom:12px}
+.docs a span{color:var(--acc);font-size:14px}
+.final{text-align:center}
+.final h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:52px}
+.final .sub{margin:0 auto 30px}
+.final .cta{justify-content:center}
+.legal{font-size:13px;color:var(--muted);max-width:880px;margin:0 auto;text-align:center;padding:30px 32px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+footer a{color:var(--ink2);text-decoration:none}
+footer .copy{margin-left:auto}
+@media(max-width:960px){
+ .hero .wrap,.two{grid-template-columns:1fr}
+ .grid,.gal{grid-template-columns:1fr 1fr}
+ .steps,.stats{grid-template-columns:1fr 1fr}
+ .nav-links{display:none}
+ h1{font-size:48px}
 }
-
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); background: var(--navy); color: var(--white); overflow-x: hidden; }
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  position: relative;
-  overflow: hidden;
+@media(max-width:620px){
+ .grid,.gal,.steps,.stats{grid-template-columns:1fr}
+ .wrap{padding:0 20px}
+ nav .btn{display:none}
+ h2{font-size:32px}
 }
-
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: 
-    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(79,142,247,.12) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,.08) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(79,142,247,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79,142,247,.06) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-}
-
-.hero-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 80px 60px 80px 80px;
-  position: relative;
-  z-index: 1;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(201,168,76,.4);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 11px;
-  font-family: var(--mono);
-  color: var(--gold);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 32px;
-  width: fit-content;
-  background: rgba(201,168,76,.06);
-}
-
-.badge::before { content: '◆'; font-size: 7px; }
-
-h1 {
-  font-family: var(--serif);
-  font-size: clamp(42px, 5vw, 68px);
-  line-height: 1.08;
-  margin-bottom: 12px;
-  letter-spacing: -1px;
-}
-
-h1 em {
-  font-style: italic;
-  color: var(--accent);
-  display: block;
-}
-
-.tagline {
-  font-size: 18px;
-  color: var(--muted);
-  line-height: 1.65;
-  margin-bottom: 48px;
-  max-width: 420px;
-  font-weight: 300;
-}
-
-.tagline strong { color: var(--white); font-weight: 500; }
-
-.cta-group { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
-
-.btn-primary {
-  background: var(--blue);
-  color: var(--white);
-  padding: 14px 32px;
-  border-radius: 8px;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: all .2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 0 40px rgba(30,77,183,.4);
-}
-
-.btn-primary:hover {
-  background: var(--blue-lt);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 40px rgba(30,77,183,.5);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--white);
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 400;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,.2);
-  cursor: pointer;
-  transition: all .2s;
-}
-
-.btn-secondary:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.05); }
-
-.trust-row {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
-  font-family: var(--mono);
-}
-
-.trust-item span { color: var(--gold); font-size: 14px; }
-
-/* Hero right — chat mockup */
-.hero-right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 80px 80px 40px;
-  position: relative;
-  z-index: 1;
-}
-
-.chat-mockup {
-  width: 100%;
-  max-width: 480px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 32px 80px rgba(0,0,0,.4);
-  backdrop-filter: blur(10px);
-}
-
-.chat-header {
-  padding: 14px 20px;
-  background: rgba(30,77,183,.2);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-family: var(--mono);
-  color: var(--accent);
-}
-
-.chat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-
-.chat-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-
-.msg-user {
-  align-self: flex-end;
-  background: var(--blue);
-  color: var(--white);
-  padding: 10px 16px;
-  border-radius: 12px 12px 2px 12px;
-  font-size: 13.5px;
-  max-width: 85%;
-  line-height: 1.5;
-}
-
-.msg-bot {
-  align-self: flex-start;
-  max-width: 90%;
-}
-
-.msg-bot-label { font-size: 10px; font-family: var(--mono); color: var(--muted); margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase; }
-
-.code-block {
-  background: rgba(0,0,0,.3);
-  border: 1px solid rgba(79,142,247,.2);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: #7dd3fc;
-  line-height: 1.6;
-  margin-bottom: 8px;
-}
-
-.result-block {
-  background: rgba(52,211,153,.06);
-  border: 1px solid rgba(52,211,153,.2);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: #34d399;
-  line-height: 1.6;
-}
-
-.chat-input {
-  padding: 14px 20px;
-  border-top: 1px solid rgba(255,255,255,.06);
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.chat-input-box {
-  flex: 1;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 12.5px;
-  color: var(--muted);
-  font-family: var(--sans);
-}
-
-.chat-send {
-  width: 34px; height: 34px;
-  background: var(--blue);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px;
-  flex-shrink: 0;
-}
-
-/* ── FEATURES ── */
-.features {
-  padding: 100px 80px;
-  background: var(--cream);
-  color: var(--navy);
-}
-
-.section-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-family: var(--serif);
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.15;
-  margin-bottom: 16px;
-  color: var(--navy);
-}
-
-.section-sub {
-  font-size: 17px;
-  color: #4a5568;
-  max-width: 600px;
-  line-height: 1.65;
-  margin-bottom: 64px;
-  font-weight: 300;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-  gap: 32px;
-}
-
-.feature-card {
-  padding: 32px;
-  background: var(--white);
-  border-radius: 12px;
-  border: 1px solid rgba(30,77,183,.1);
-  transition: all .25s;
-}
-
-.feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(30,77,183,.12);
-  border-color: rgba(30,77,183,.3);
-}
-
-.feature-icon {
-  font-size: 28px;
-  margin-bottom: 16px;
-  display: block;
-}
-
-.feature-card h3 {
-  font-family: var(--serif);
-  font-size: 20px;
-  margin-bottom: 10px;
-  color: var(--navy);
-}
-
-.feature-card p {
-  font-size: 14px;
-  color: #4a5568;
-  line-height: 1.65;
-}
-
-/* ── HOW IT WORKS ── */
-.how {
-  padding: 100px 80px;
-  background: var(--navy);
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  margin-top: 64px;
-  position: relative;
-}
-
-.steps::before {
-  content: '';
-  position: absolute;
-  top: 28px;
-  left: 10%;
-  width: 80%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(79,142,247,.4), transparent);
-}
-
-.step { text-align: center; position: relative; }
-
-.step-num {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  background: rgba(30,77,183,.2);
-  border: 1px solid rgba(79,142,247,.4);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--mono);
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--accent);
-  margin: 0 auto 20px;
-}
-
-.step h4 {
-  font-family: var(--serif);
-  font-size: 17px;
-  margin-bottom: 8px;
-  color: var(--white);
-}
-
-.step p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-/* ── PRICING ── */
-.pricing {
-  padding: 100px 80px;
-  background: var(--cream);
-  color: var(--navy);
-}
-
-.pricing-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 64px;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.price-card {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 36px 32px;
-  border: 1px solid rgba(30,77,183,.12);
-  text-align: center;
-  transition: all .25s;
-}
-
-.price-card.featured {
-  background: var(--navy);
-  color: var(--white);
-  border-color: var(--blue);
-  transform: scale(1.04);
-  box-shadow: 0 20px 60px rgba(30,77,183,.3);
-}
-
-.price-card:hover:not(.featured) {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(30,77,183,.1);
-}
-
-.plan-name {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 16px;
-}
-
-.price-card.featured .plan-name { color: var(--accent); }
-
-.price {
-  font-family: var(--serif);
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 6px;
-}
-
-.price sup { font-size: 22px; vertical-align: super; }
-.price-period { font-size: 13px; color: #4a5568; margin-bottom: 28px; }
-.price-card.featured .price-period { color: var(--muted); }
-
-.price-features {
-  list-style: none;
-  text-align: left;
-  margin-bottom: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.price-features li {
-  font-size: 13.5px;
-  color: #374151;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.price-card.featured .price-features li { color: rgba(255,255,255,.8); }
-.price-features li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
-.price-card.featured .price-features li::before { color: var(--accent); }
-
-/* ── PRIVACY ── */
-.privacy {
-  padding: 80px;
-  background: linear-gradient(135deg, #0a1628 0%, #0f2044 100%);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.privacy-text h2 {
-  font-family: var(--serif);
-  font-size: 38px;
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
-.privacy-text p {
-  font-size: 16px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-
-.privacy-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.stat-card {
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 12px;
-  padding: 24px;
-  text-align: center;
-}
-
-.stat-num {
-  font-family: var(--serif);
-  font-size: 36px;
-  color: var(--accent);
-  font-style: italic;
-  display: block;
-  margin-bottom: 6px;
-}
-
-.stat-label { font-size: 12px; color: var(--muted); font-family: var(--mono); }
-
-/* ── FOOTER ── */
-footer {
-  padding: 40px 80px;
-  background: #060e1a;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid rgba(255,255,255,.06);
-}
-
-.footer-logo {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-style: italic;
-  color: var(--accent);
-}
-
-.footer-links { display: flex; gap: 28px; }
-.footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
-.footer-links a:hover { color: var(--white); }
-
-.footer-copy { font-size: 12px; color: var(--muted); font-family: var(--mono); }
-
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 18px 80px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(10,22,40,.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255,255,255,.06);
-}
-
-.nav-logo { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--accent); }
-.nav-links { display: flex; gap: 32px; align-items: center; }
-.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
-.nav-links a:hover { color: var(--white); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-right { display: none; }
-  .hero-left { padding: 120px 32px 60px; }
-  .features { padding: 60px 32px; }
-  .features-grid { grid-template-columns: 1fr; }
-  .how { padding: 60px 32px; }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .pricing { padding: 60px 32px; }
-  .pricing-cards { grid-template-columns: 1fr; }
-  .price-card.featured { transform: none; }
-  .privacy { grid-template-columns: 1fr; padding: 60px 32px; }
-  footer { flex-direction: column; gap: 20px; padding: 32px; text-align: center; }
-  nav { padding: 16px 24px; }
-  .nav-links { gap: 16px; }
-}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
-.hero-left > * { animation: fadeUp .7s ease both; }
-.hero-left > *:nth-child(1) { animation-delay: .1s; }
-.hero-left > *:nth-child(2) { animation-delay: .2s; }
-.hero-left > *:nth-child(3) { animation-delay: .3s; }
-.hero-left > *:nth-child(4) { animation-delay: .4s; }
-.hero-left > *:nth-child(5) { animation-delay: .5s; }
-.hero-right { animation: fadeUp .9s .3s ease both; }
-.lang-sw { display:flex; gap:4px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:3px; }
-.lang-btn { font-size:11px; font-family:var(--mono); font-weight:500; padding:4px 10px; border-radius:5px; cursor:pointer; color:var(--muted); border:none; background:transparent; transition:all .15s; }
-.lang-btn.active { background:var(--blue); color:var(--white); }
-.lang-btn:hover:not(.active) { color:var(--white); }
-
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">Datialog</div>
-  <div class="nav-links">
-    <a href="#features" data-i="nav_features">Funcionalidades</a>
-    <a href="#how" data-i="nav_how">Cómo funciona</a>
-    <a href="#pricing">☕ Ko-fi</a>
-    <a href="#videos">Demo</a>
-    <a href="#requirements" data-i="nav_req">Requisitos</a>
-    <a href="#pypi" data-i="nav_pypi">Python</a>
-    <div class="lang-sw">
-      <button class="lang-btn active" onclick="setLang('es')">ES</button>
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      
+  <div class="wrap">
+    <a href="#" class="logo"><img src="assets/img/icon.png" alt="">Datialog</a>
+    <div class="nav-links">
+      <a href="#features" data-t="nav_features">Funciones</a>
+      <a href="#video" data-t="nav_video">Vídeo</a>
+      <a href="#how" data-t="nav_how">Cómo empezar</a>
+      <a href="#requirements" data-t="nav_req">Requisitos</a>
+      <a href="#guide" data-t="nav_guide">Guía</a>
     </div>
-    <a href="https://drive.google.com/uc?export=download&id=1S5n_CVy2dReqkdyHsOLeHnmRNF5s9Y1v" class="btn-primary" style="padding:9px 20px;font-size:13px" id="nav-cta-btn">⬇ Descargar</a>
+    <div class="langs" role="group" aria-label="Idioma">
+      <button data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button>
+    </div>
+    <a class="btn btn-p btn-sm dl" href="#" data-t="nav_dl">Descargar</a>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" style="padding-top:70px">
-  <div class="grid-bg"></div>
-  <div class="hero-left">
-    <div class="badge" id="badge">IA local · Tus datos nunca salen</div>
-    <h1><span id="h1-line1">Habla con</span><br><span id="h1-line2">tus datos.</span><br><em id="h1-em">En español.</em></h1>
-    <p class="tagline" id="tagline">
-      Datialog convierte tus <strong>CSVs, Excels y bases de datos</strong> en conversaciones. 
-      Sin código. Sin cloud. <strong>100% privado en tu ordenador.</strong>
-    </p>
-    <div class="cta-group">
-      <a href="https://drive.google.com/uc?export=download&id=1S5n_CVy2dReqkdyHsOLeHnmRNF5s9Y1v" class="btn-primary" id="cta-buy" download>⬇ Descargar gratis</a>
-      <a href="#how" class="btn-secondary" id="cta-how">Ver cómo funciona</a>
-    </div>
-    <div class="trust-row">
-      <div class="trust-item"><span>🔒</span> <span id="trust1">Datos 100% locales</span></div>
-      <div class="trust-item"><span>⚡</span> <span id="trust2">Sin suscripción cloud</span></div>
-      <div class="trust-item"><span>🎓</span> <span id="trust3">Para investigadores y analistas</span></div>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="chat-mockup">
-      <div class="chat-header"><div class="chat-dot"></div><span id="chat-label">Datialog · Natural AI Data Explorer</span></div>
-      <div class="chat-body">
-        <div class="msg-user" id="chat-q1">¿Cuál es el ROA medio por sector?</div>
-        <div class="msg-bot">
-          <div class="msg-bot-label" id="chat-code-label">Datialog · Código generado</div>
-          <div class="code-block">print(df.groupby('Sector')['roa_ult']<br>&nbsp;&nbsp;.mean().sort_values(ascending=False)<br>&nbsp;&nbsp;.round(2))</div>
-          <div class="result-block">Tecnologia &nbsp;&nbsp;&nbsp; 18.4%<br>Farmacia &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 15.2%<br>Banca &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12.8%<br>Energia &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 9.1%</div>
-        </div>
-        <div class="msg-user" id="chat-q2">Ahora filtra solo las empresas exportadoras</div>
-      </div>
-      <div class="chat-input">
-        <div class="chat-input-box" id="chat-placeholder">Escribe una pregunta sobre tus datos…</div>
-        <div class="chat-send">→</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="features" id="features">
-  <div class="section-label" id="feat-label">Funcionalidades</div>
-  <h2 class="section-title" id="feat-title">Todo lo que necesitas<br>para analizar datos sin código</h2>
-  <p class="section-sub" id="feat-sub">Diseñado para investigadores, analistas financieros y profesores que quieren extraer insights de sus datos sin depender de programadores.</p>
-  
-  <div class="features-grid">
-    <div class="feature-card">
-      <span class="feature-icon">🗣️</span>
-      <h3 id="f1t">Lenguaje natural</h3>
-      <p id="f1p">Pregunta en español, inglés o francés. Datialog entiende lo que quieres y genera el código Python automáticamente.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🔒</span>
-      <h3 id="f2t">100% privado</h3>
-      <p id="f2p">Tus datos nunca salen de tu ordenador. El modelo de IA corre en local con Ollama. Sin cloud, sin riesgos de GDPR.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">📊</span>
-      <h3 id="f3t">EDA automático</h3>
-      <p id="f3p">Genera informes de análisis exploratorio completos con un clic. Distribuciones, correlaciones, outliers y nulos.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">📈</span>
-      <h3 id="f4t">Visualizaciones</h3>
-      <p id="f4p">Gráficos interactivos con matplotlib, seaborn y plotly. Histogramas, scatter plots, heatmaps y más.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">💬</span>
-      <h3 id="f5t">Modo Chat</h3>
-      <p id="f5p">Pregunta teoría estadística, definiciones o metodología sin necesidad de tener datos cargados.</p>
-    </div>
-    <div class="feature-card">
-      <span class="feature-icon">🔄</span>
-      <h3 id="f6t">Checkpoint & Undo</h3>
-      <p id="f6p">¿Te equivocaste en una transformación? Vuelve atrás con un clic. Checkpoints automáticos de tu dataset.</p>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="how" id="how">
-  <div class="section-label" style="color:var(--accent)" id="how-label">Cómo funciona</div>
-  <h2 class="section-title" style="color:var(--white)" id="how-title">De cero a análisis<br>en 4 pasos</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <h4 id="s1t">Instala</h4>
-      <p id="s1p">Ejecuta instalar.bat. Python, Ollama y el modelo de IA se instalan solos.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <h4 id="s2t">Activa</h4>
-      <p id="s2p">Introduce tu clave de licencia. Un clic y Datialog queda vinculado a tu dispositivo.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <h4 id="s3t">Carga</h4>
-      <p id="s3p">Arrastra tu CSV, Excel, Stata o SAS. Datialog analiza la estructura automáticamente.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <h4 id="s4t">Pregunta</h4>
-      <p id="s4p">Escribe en lenguaje natural. Datialog genera, ejecuta y muestra los resultados.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<!-- VIDEOS -->
-<section style="padding:80px;background:#0a1628" id="videos">
-  <div style="max-width:1000px;margin:0 auto">
-    <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;
-      color:var(--accent);margin-bottom:12px;text-align:center" id="videos-label">Demo</div>
-    <h2 style="font-family:var(--serif);font-size:clamp(28px,4vw,42px);color:#fff;
-      text-align:center;margin-bottom:8px;line-height:1.2" id="videos-title">
-      Míralo en acción
-    </h2>
-    <p style="text-align:center;color:var(--muted);font-size:15px;margin-bottom:56px" id="videos-sub">
-      Vídeos con subtítulos en español e inglés
-    </p>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
-
-      <!-- Demo video -->
-      <div>
-        <div style="font-size:13px;font-family:var(--mono);color:var(--accent);
-          margin-bottom:10px;letter-spacing:1px" id="video1-label">📊 DEMO — Análisis de datos</div>
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
-          border-radius:12px;border:1px solid rgba(255,255,255,.1);
-          box-shadow:0 16px 40px rgba(0,0,0,.4)">
-          <iframe src="https://www.youtube.com/embed/kMm45ZmXPCc?cc_load_policy=1&rel=0"
-            style="position:absolute;top:0;left:0;width:100%;height:100%"
-            frameborder="0" allowfullscreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-          </iframe>
-        </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5">
-          ES: Carga un dataset financiero y analízalo en lenguaje natural.<br>
-        </p>
-        <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5" id="video1-desc">
-          Carga un dataset financiero y analízalo en lenguaje natural.
-        </p>
-      </div>
-
-      <!-- Installation video -->
-      <div>
-        <div style="font-size:13px;font-family:var(--mono);color:var(--accent);
-          margin-bottom:10px;letter-spacing:1px" id="video2-label">⚙️ INSTALACIÓN — Guía paso a paso</div>
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;
-          border-radius:12px;border:1px solid rgba(255,255,255,.1);
-          box-shadow:0 16px 40px rgba(0,0,0,.4)">
-          <iframe src="https://www.youtube.com/embed/41LuJsiYrDQ?cc_load_policy=1&rel=0"
-            style="position:absolute;top:0;left:0;width:100%;height:100%"
-            frameborder="0" allowfullscreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-          </iframe>
-        </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5" id="video2-desc">
-          Desde cero hasta Datialog funcionando en tu PC en minutos.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section class="pricing" id="pricing">
-  <div style="text-align:center">
-    <div class="section-label" id="price-label">Apoyo</div>
-    <h2 class="section-title" id="price-title">Gratis. Siempre.</h2>
-    <p class="section-sub" style="margin:0 auto 48px" id="price-sub">
-      ES: Datialog es un proyecto personal desarrollado en mis ratos libres. Si te ha resultado útil, puedes invitarme a un café — con eso es suficiente para mantenerlo vivo.<br><br>
-      EN: Datialog is a personal project developed in my spare time. If you found it useful, you can buy me a coffee — that is enough to keep it alive.
-    </p>
-    <a href="https://ko-fi.com/datialog" target="_blank"
-      style="display:inline-flex;align-items:center;gap:10px;background:#FF5E5B;color:#fff;
-      padding:14px 32px;border-radius:10px;text-decoration:none;font-size:16px;font-weight:600;
-      font-family:var(--sans);box-shadow:0 8px 24px rgba(255,94,91,.3);transition:all .2s;margin-bottom:48px"
-      onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 32px rgba(255,94,91,.4)'"
-      onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 24px rgba(255,94,91,.3)'">
-      ☕ ES: Invítame a un café &nbsp;·&nbsp; EN: Buy me a coffee
-    </a>
-  </div>
-  <div style="background:linear-gradient(135deg,#1e4db7,#2f65d4);border-radius:14px;padding:28px 36px;
-    max-width:680px;margin:0 auto 40px;display:flex;align-items:center;justify-content:space-between;
-    flex-wrap:wrap;gap:20px;box-shadow:0 12px 40px rgba(30,77,183,.3)">
+<header class="hero">
+  <div class="wrap">
     <div>
-      <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.7);
-        text-transform:uppercase;margin-bottom:6px" id="trial-label">Acceso gratuito / Free access</div>
-      <div style="font-size:22px;font-family:var(--serif);color:#fff;margin-bottom:4px" id="trial-title">Gratis. Siempre.</div>
-      <div style="font-size:13px;color:rgba(255,255,255,.75)" id="trial-sub">
-        ES: Datialog es gratuito. Pedimos tu email solo para gestionar el acceso y garantizar la estabilidad del servicio.<br>
-        EN: Datialog is free. We only ask for your email to manage access and ensure service stability.
+      <div class="kicker" data-t="hero_kicker">Análisis de datos en lenguaje natural</div>
+      <h1 data-t="hero_title">Habla con tus datos.</h1>
+      <p class="lead" data-t="hero_lead">Escribe lo que quieres saber y Datialog lo calcula: estadística, gráficos y machine learning, con el código Python a la vista. Sin programar y sin que tus datos salgan de tu ordenador.</p>
+      <div class="chips">
+        <span class="chip" data-t="chip_local">100 % local</span>
+        <span class="chip" data-t="chip_free">Gratis y sin registro</span>
+        <span class="chip">Español · English · Français</span>
       </div>
+      <div class="cta">
+        <a class="btn btn-p dl" href="#" data-t="cta_dl">Descargar para Windows</a>
+        <a class="btn btn-s" href="#video" data-t="cta_video">Ver el vídeo</a>
+      </div>
+      <p class="note" data-t="hero_note">Versión 2.7 · Windows 10 y 11 (64 bits) · Instalación sin permisos de administrador</p>
     </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <input type="email" id="trial-email" placeholder="tu@email.com"
-        style="padding:10px 16px;border-radius:8px;border:none;font-size:14px;
-        font-family:var(--sans);background:rgba(255,255,255,.15);color:#fff;outline:none;min-width:220px">
-      <button onclick="requestTrial()" id="trial-btn"
-        style="padding:10px 24px;background:#fff;color:var(--blue);border:none;border-radius:8px;
-        font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">
-        ES: Obtener acceso → / EN: Get access →</button>
-    </div>
-    <div id="trial-msg" style="width:100%;font-size:12px;color:rgba(255,255,255,.8);min-height:16px"></div>
+    <img class="shot" data-img="app" src="assets/img/es/app.webp" alt="Datialog" width="1440" height="900">
   </div>
+</header>
 
-
-</section>
-
-<!-- PRIVACY -->
-<section class="privacy">
-  <div class="privacy-text">
-    <div class="section-label" style="color:var(--accent)" id="priv-label">Privacidad primero</div>
-    <h2><span id="priv-title">Tus datos son tuyos.</span><br><em style="font-style:italic;color:var(--accent)" id="priv-em">Siempre.</em></h2>
-    <p id="priv-p1">A diferencia de ChatGPT o herramientas cloud, Datialog procesa todo en tu ordenador. El modelo de IA corre en local con Ollama — ningún dato tuyo viaja a servidores externos.</p>
-    <p id="priv-p2">Ideal para datos sensibles: financieros, clínicos, empresariales o de investigación con restricciones de privacidad.</p>
-  </div>
-  <div class="privacy-stats">
-    <div class="stat-card">
-      <span class="stat-num">0</span>
-      <div class="stat-label" id="stat1l">datos enviados a la nube</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num">6+</span>
-      <div class="stat-label" id="stat2l">formatos soportados</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num">ES EN FR</span>
-      <div class="stat-label" id="stat3l">idiomas disponibles</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num">∞</span>
-      <div class="stat-label" id="stat4l">consultas sin límite</div>
+<section id="features">
+  <div class="wrap">
+    <div class="kicker" data-t="feat_kicker">Qué puedes hacer</div>
+    <h2 data-t="feat_title">Del descriptivo al modelo avanzado.</h2>
+    <p class="sub" data-t="feat_sub">Un catálogo amplio de análisis que se ejecuta al instante, con o sin IA. Cada resultado incluye el código que lo produce.</p>
+    <div class="grid">
+      <div class="card"><div class="bar"></div><h3 data-t="f1t">Pregunta en tu idioma</h3><p data-t="f1p">Escribe la petición como la dirías, incluso con erratas. Si es ambigua, Datialog te propone las opciones posibles.</p><span class="ex" data-t="f1e">media de nota_final por grupo</span></div>
+      <div class="card"><div class="bar"></div><h3 data-t="f2t">Código visible</h3><p data-t="f2p">Todo sale de pandas, statsmodels y scikit-learn. Revisa el código, edítalo en la consola o exporta el script completo.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="f3t">Estadística completa</h3><p data-t="f3p">Descriptivos, contrastes de hipótesis, ANOVA, correlación, regresión, logit y probit, datos de panel, series temporales y modelos de supervivencia.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="f4t">Machine learning</h3><p data-t="f4p">Clasificación y regresión con partición train/test, validación cruzada, comparación de modelos, importancia de variables y modelos guardados.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="f5t">Gráficos listos para usar</h3><p data-t="f5p">Histogramas, cajas, dispersión, barras, líneas y mapas de calor. Personaliza colores y títulos y descarga en PNG, SVG o PDF.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="f6t">Preparación de datos</h3><p data-t="f6p">Filtra, imputa, crea variables, tramos y dummies, con deshacer y puntos de control. Tú decides si el cambio va al dataset actual o a uno nuevo.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<!-- REQUIREMENTS -->
-<section style="padding:80px;background:var(--cream);color:var(--navy)" id="requirements">
-  <div style="max-width:900px;margin:0 auto">
-    <div class="section-label" id="req-label">Requisitos del sistema</div>
-    <h2 class="section-title" id="req-title">¿Funciona en mi ordenador?</h2>
-    <p class="section-sub" id="req-sub">Datialog está diseñado para funcionar en ordenadores estándar. No necesitas un PC gaming ni GPU dedicada para empezar.</p>
+<section class="alt" id="video">
+  <div class="wrap">
+    <div class="kicker" data-t="vid_kicker">Datialog en un minuto</div>
+    <h2 data-t="vid_title">Míralo en acción.</h2>
+    <p class="sub" data-t="vid_sub">Un recorrido rápido por lo que hace Datialog.</p>
+    <div class="video"><video controls preload="none" poster="assets/media/poster.jpg"><source src="assets/media/datialog-promo.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px">
-
-      <!-- Minimum -->
-      <div style="background:var(--white);border-radius:14px;padding:32px;border:1px solid rgba(30,77,183,.1)">
-        <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;
-          color:var(--blue);margin-bottom:16px" id="req-min-label">Mínimo (Ollama local)</div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px">
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start">
-            <span style="color:var(--blue);font-weight:700;flex-shrink:0">💻</span>
-            <span><strong id="req-os-label">Sistema operativo:</strong> <span id="req-os">Windows 10/11, macOS 12+, Ubuntu 20+</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start">
-            <span style="color:var(--blue);font-weight:700;flex-shrink:0">🧠</span>
-            <span><strong id="req-ram-label">RAM:</strong> <span id="req-ram">8 GB mínimo (16 GB recomendado)</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start">
-            <span style="color:var(--blue);font-weight:700;flex-shrink:0">💾</span>
-            <span><strong id="req-disk-label">Disco:</strong> <span id="req-disk">10 GB libres (modelo IA ~2-4 GB)</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start">
-            <span style="color:var(--blue);font-weight:700;flex-shrink:0">⚡</span>
-            <span><strong id="req-cpu-label">CPU:</strong> <span id="req-cpu">Intel Core i5 / AMD Ryzen 5 o superior</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start">
-            <span style="color:var(--blue);font-weight:700;flex-shrink:0">🌐</span>
-            <span><strong id="req-net-label">Internet:</strong> <span id="req-net">Solo para instalación y activación de licencia</span></span>
-          </li>
-        </ul>
-        <div style="margin-top:20px;padding:12px 16px;background:#f0f4ff;border-radius:8px;
-          font-size:12px;color:#4a5568;line-height:1.6" id="req-min-note">
-          ⏱ Con esta configuración los modelos responden en 10-30 segundos. Para mayor velocidad usa Groq (gratuito, online).
-        </div>
-      </div>
-
-      <!-- Recommended -->
-      <div style="background:var(--navy);border-radius:14px;padding:32px;border:1px solid rgba(79,142,247,.2)">
-        <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;
-          color:var(--accent);margin-bottom:16px" id="req-rec-label">Recomendado (máximo rendimiento)</div>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px">
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start;color:rgba(255,255,255,.85)">
-            <span style="color:var(--accent);font-weight:700;flex-shrink:0">💻</span>
-            <span><strong style="color:var(--white)" id="req-os2-label">Sistema operativo:</strong> <span id="req-os2">Windows 11, macOS 13+</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start;color:rgba(255,255,255,.85)">
-            <span style="color:var(--accent);font-weight:700;flex-shrink:0">🧠</span>
-            <span><strong style="color:var(--white)" id="req-ram2-label">RAM:</strong> <span id="req-ram2">16-32 GB</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start;color:rgba(255,255,255,.85)">
-            <span style="color:var(--accent);font-weight:700;flex-shrink:0">💾</span>
-            <span><strong style="color:var(--white)" id="req-disk2-label">Disco:</strong> <span id="req-disk2">SSD con 20 GB libres</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start;color:rgba(255,255,255,.85)">
-            <span style="color:var(--accent);font-weight:700;flex-shrink:0">⚡</span>
-            <span><strong style="color:var(--white)" id="req-cpu2-label">CPU:</strong> <span id="req-cpu2">Intel Core i7/i9, AMD Ryzen 7/9, Apple M1+</span></span>
-          </li>
-          <li style="display:flex;gap:10px;font-size:14px;align-items:flex-start;color:rgba(255,255,255,.85)">
-            <span style="color:var(--accent);font-weight:700;flex-shrink:0">🎮</span>
-            <span><strong style="color:var(--white)" id="req-gpu-label">GPU (opcional):</strong> <span id="req-gpu">NVIDIA 8GB+ VRAM para máxima velocidad</span></span>
-          </li>
-        </ul>
-        <div style="margin-top:20px;padding:12px 16px;background:rgba(79,142,247,.1);border-radius:8px;
-          font-size:12px;color:rgba(255,255,255,.7);line-height:1.6" id="req-rec-note">
-          ⚡ Con esta configuración los modelos responden en 2-5 segundos en local.
-        </div>
-      </div>
-
+<section>
+  <div class="wrap">
+    <div class="kicker" data-t="gal_kicker">Así se ve</div>
+    <h2 data-t="gal_title">Resultados claros, sin escribir código.</h2>
+    <p class="sub" data-t="gal_sub">Tablas ordenables, gráficos descargables y modelos evaluados con métricas y gráficos estándar.</p>
+    <div class="gal">
+      <figure><img class="shot" data-img="mean" src="assets/img/es/mean.webp" alt="" loading="lazy"><figcaption data-t="g1">Medias por grupo, con el código que las calcula.</figcaption></figure>
+      <figure><img class="shot" data-img="chart" src="assets/img/es/chart.webp" alt="" loading="lazy"><figcaption data-t="g2">Gráficos personalizables y descargables.</figcaption></figure>
+      <figure><img class="shot" data-img="ml" src="assets/img/es/ml.webp" alt="" loading="lazy"><figcaption data-t="g3">Evaluación completa de un modelo de clasificación.</figcaption></figure>
     </div>
+  </div>
+</section>
 
-    <!-- API alternative note -->
-    <div style="margin-top:32px;padding:20px 28px;background:linear-gradient(135deg,rgba(30,77,183,.08),rgba(79,142,247,.05));
-      border:1px solid rgba(30,77,183,.15);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
-      <span style="font-size:24px;flex-shrink:0">💡</span>
-      <div>
-        <strong style="font-size:14px;color:var(--navy)" id="req-tip-title">¿Ordenador antiguo?</strong>
-        <p style="font-size:13px;color:#4a5568;margin-top:4px;line-height:1.6" id="req-tip-text">
-          Puedes usar Datialog con Groq (gratuito) o las APIs de OpenAI y Anthropic sin instalar Ollama ni descargar modelos. 
-          Solo necesitas una conexión a internet y tu clave de API. Las respuestas son instantáneas.
-        </p>
+<section class="band">
+  <div class="wrap">
+    <div class="kicker" style="color:#8fb2ff" data-t="priv_kicker">Privacidad</div>
+    <h2 data-t="priv_title">Tus datos no salen de tu ordenador.</h2>
+    <p class="sub" data-t="priv_sub">Datialog funciona en local. La IA es opcional: puedes usar un modelo en tu propio equipo con Ollama o, si lo eliges, ChatGPT, Claude, Gemini o Groq con tu clave. En modo seguro, el código propuesto por la IA no se ejecuta sin tu permiso, y nunca se instalan librerías sin preguntar.</p>
+    <div class="stats">
+      <div class="stat"><b>0</b><span data-t="s1">datos enviados a la nube por defecto</span></div>
+      <div class="stat"><b>0 €</b><span data-t="s2">sin licencias ni suscripciones</span></div>
+      <div class="stat"><b>3</b><span data-t="s3">idiomas: interfaz, resultados y peticiones</span></div>
+      <div class="stat"><b>6+</b><span data-t="s4">formatos: CSV, Excel, Parquet, JSON, Stata, SAS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker" data-t="how_kicker">Cómo empezar</div>
+    <h2 data-t="how_title">En marcha en dos minutos.</h2>
+    <p class="sub" data-t="how_sub">Un solo instalador con todo incluido. No hace falta instalar Python ni nada más.</p>
+    <div class="steps">
+      <div class="step"><h3 data-t="st1t">Descarga</h3><p data-t="st1p">Descarga el instalador para Windows desde esta página.</p></div>
+      <div class="step"><h3 data-t="st2t">Instala</h3><p data-t="st2p">Si Windows muestra «Windows protegió su PC», pulsa «Más información» y «Ejecutar de todas formas». Es habitual en programas nuevos.</p></div>
+      <div class="step"><h3 data-t="st3t">Carga tus datos</h3><p data-t="st3p">Arrastra un CSV, Excel, Parquet, JSON, Stata o SAS al panel lateral.</p></div>
+      <div class="step"><h3 data-t="st4t">Pregunta</h3><p data-t="st4p">Escribe lo que quieres saber o usa los menús. El resultado llega al instante.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker" data-t="who_kicker">Para quién</div>
+    <h2 data-t="who_title">Para cualquiera que trabaje con datos.</h2>
+    <div class="grid" style="margin-top:36px">
+      <div class="card"><div class="bar"></div><h3 data-t="w1t">Estudiantes</h3><p data-t="w1p">Practica estadística sin pelearte con la sintaxis y aprende viendo el código de cada resultado.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="w2t">Profesionales</h3><p data-t="w2p">Explora, limpia y modeliza datos de trabajo sin que salgan de tu equipo, y reutiliza el código.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="w3t">Académicos</h3><p data-t="w3p">Análisis reproducibles para investigar y docencia: regresión, panel, series temporales y más.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="wrap two">
+    <div>
+      <div class="kicker" data-t="req_kicker">Requisitos</div>
+      <h2 data-t="req_title">Funciona en un portátil normal.</h2>
+      <table>
+        <tr><th></th><th data-t="r_min">Mínimo</th><th data-t="r_rec">Recomendado</th></tr>
+        <tr><td data-t="r_os">Sistema</td><td>Windows 10 (64 bits)</td><td>Windows 11</td></tr>
+        <tr><td data-t="r_ram">Memoria</td><td>8 GB</td><td data-t="r_ram2">16 GB, si usas IA local con modelos 7B</td></tr>
+        <tr><td data-t="r_disk">Disco</td><td data-t="r_disk1">Espacio para la aplicación</td><td data-t="r_disk2">2 a 5 GB más para un modelo de IA local</td></tr>
+        <tr><td data-t="r_ai">IA</td><td data-t="r_ai1">No necesaria</td><td data-t="r_ai2">Ollama con qwen2.5-coder:3b, o tu clave de un proveedor en la nube</td></tr>
+      </table>
+    </div>
+    <div id="guide">
+      <div class="kicker" data-t="guide_kicker">Guía de uso</div>
+      <h2 data-t="guide_title">Todo explicado, paso a paso.</h2>
+      <p class="sub" style="margin-bottom:24px" data-t="guide_sub">Guía completa con capturas y ejemplos que puedes probar con los datos incluidos.</p>
+      <div class="docs">
+        <a href="assets/docs/Datialog-guia-ES.pdf" target="_blank" rel="noopener">Guía de uso <span>PDF · ES</span></a>
+        <a href="assets/docs/Datialog-guide-EN.pdf" target="_blank" rel="noopener">User guide <span>PDF · EN</span></a>
+        <a href="assets/docs/Datialog-guide-FR.pdf" target="_blank" rel="noopener">Guide d’utilisation <span>PDF · FR</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Disclaimer -->
-<!-- PYPI SECTION -->
-<section id="pypi" style="padding:80px;background:#0d1b35;border-top:1px solid rgba(255,255,255,.06)">
-  <div style="max-width:900px;margin:0 auto">
-    <div style="text-align:center;margin-bottom:48px">
-      <div class="badge" style="display:inline-block;margin-bottom:16px">🐍 Python Package</div>
-      <h2 style="font-family:var(--serif);font-size:36px;font-style:italic;color:var(--white);margin-bottom:12px" id="pypi-title">Instala Datialog con pip</h2>
-      <p style="color:var(--muted);font-size:16px;max-width:600px;margin:0 auto" id="pypi-sub">Si ya tienes Python instalado, puedes lanzar Datialog en una sola línea. Funciona con modelos locales vía Ollama (sin internet, tus datos no salen) o con APIs externas como Groq, OpenAI o Anthropic.</p>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:40px">
-      <!-- Install -->
-      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
-        <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px" id="pypi-step1-label">Paso 1 — Instalar</div>
-        <div style="background:#060e1a;border-radius:10px;padding:16px;font-family:var(--mono);font-size:14px;color:#a5f3fc;position:relative">
-          pip install datialog
-          <button onclick="navigator.clipboard.writeText('pip install datialog')" style="position:absolute;right:12px;top:12px;background:rgba(255,255,255,.08);border:none;border-radius:6px;padding:4px 10px;color:var(--muted);font-size:11px;cursor:pointer">Copy</button>
-        </div>
-        <p style="color:var(--muted);font-size:13px;margin-top:12px" id="pypi-step1-desc">Compatible con Python 3.10–3.13 en Windows. Para modelos locales instala también <a href="https://ollama.com" target="_blank" style="color:var(--accent)">Ollama</a>.</p>
-      </div>
-
-      <!-- Launch -->
-      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
-        <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px" id="pypi-step2-label">Paso 2 — Lanzar</div>
-        <div style="background:#060e1a;border-radius:10px;padding:16px;font-family:var(--mono);font-size:14px;color:#a5f3fc;position:relative">
-          datialog
-          <button onclick="navigator.clipboard.writeText('datialog')" style="position:absolute;right:12px;top:12px;background:rgba(255,255,255,.08);border:none;border-radius:6px;padding:4px 10px;color:var(--muted);font-size:11px;cursor:pointer">Copy</button>
-        </div>
-        <p style="color:var(--muted);font-size:13px;margin-top:12px" id="pypi-step2-desc">Se abre el navegador automáticamente y aparece un icono en la bandeja del sistema.</p>
-      </div>
-    </div>
-
-    <!-- Options -->
-    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:24px;margin-bottom:32px">
-      <div style="font-size:12px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px" id="pypi-opts-label">Opciones adicionales</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-        <div style="background:#060e1a;border-radius:8px;padding:12px">
-          <div style="font-family:var(--mono);font-size:12px;color:#a5f3fc">datialog --port 9090</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pypi-opt1">Puerto personalizado</div>
-        </div>
-        <div style="background:#060e1a;border-radius:8px;padding:12px">
-          <div style="font-family:var(--mono);font-size:12px;color:#a5f3fc">datialog --no-tray</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pypi-opt2">Sin icono en bandeja</div>
-        </div>
-        <div style="background:#060e1a;border-radius:8px;padding:12px">
-          <div style="font-family:var(--mono);font-size:12px;color:#a5f3fc">datialog --version</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="pypi-opt3">Ver versión</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Requirements note -->
-    <div style="background:rgba(30,77,183,.08);border:1px solid rgba(30,77,183,.2);border-radius:12px;padding:20px 24px;margin-bottom:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
-      <div style="flex:1;min-width:200px">
-        <div style="font-size:12px;font-family:var(--mono);color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px" id="pypi-req-local-label">Modelos locales (recomendado)</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.7" id="pypi-req-local">Instala <strong style="color:var(--white)">Ollama</strong> + modelo (ej. qwen2.5-coder:3b). Tus datos no salen del ordenador. Gratis y sin límites.</div>
-      </div>
-      <div style="flex:1;min-width:200px">
-        <div style="font-size:12px;font-family:var(--mono);color:#10b981;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px" id="pypi-req-api-label">APIs externas (más velocidad)</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.7" id="pypi-req-api">Conecta con <strong style="color:var(--white)">Groq</strong> (gratuito), OpenAI o Anthropic introduciendo tu API key en la app. Las consultas y contexto de datos se envían a sus servidores.</div>
-      </div>
-    </div>
-
-    <!-- PyPI badge + comparison -->
-    <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap">
-      <a href="https://pypi.org/project/datialog/" target="_blank" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 20px;text-decoration:none;color:var(--white);font-size:14px;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.09)'" onmouseout="this.style.background='rgba(255,255,255,.05)'">
-        <span style="font-size:20px">📦</span>
-        <span>pypi.org/project/datialog</span>
-      </a>
-      <div style="color:var(--muted);font-size:13px" id="pypi-note">Gratuito · Sin registro · Código protegido con Cython</div>
+<section class="final">
+  <div class="wrap">
+    <h2>Datialog</h2>
+    <p class="sub" data-t="final_sub">Gratis · Para Windows · Sin registro. Si te resulta útil, puedes apoyar el proyecto con un café.</p>
+    <div class="cta">
+      <a class="btn btn-p dl" href="#" data-t="cta_dl">Descargar para Windows</a>
+      <a class="btn btn-s" href="https://ko-fi.com/datialog" target="_blank" rel="noopener" data-t="cta_kofi">Invitar a un café</a>
     </div>
   </div>
 </section>
 
-<section style="padding:40px 80px;background:#060e1a;border-top:1px solid rgba(255,255,255,.06)">
-  <div style="max-width:800px;margin:0 auto;text-align:center">
-    <p style="font-size:12px;color:#4a5568;line-height:1.8" id="disclaimer-text">
-      <strong style="color:#6b7280">Aviso legal:</strong> Datialog es una herramienta de apoyo al análisis de datos. El autor no se responsabiliza de los resultados obtenidos ni de posibles errores generados por los modelos de IA. El usuario es el único responsable de verificar los resultados antes de tomar decisiones importantes.
-      <br><br><strong style="color:#6b7280">Privacidad:</strong> Con modelos locales (Ollama) los datos no salen de tu dispositivo. Al usar APIs externas (OpenAI, Anthropic, Groq) las consultas y el contexto de los datos se envían a sus servidores — el usuario asume esta responsabilidad y debe revisar sus políticas de privacidad antes de usar datos sensibles.
-    </p>
-  </div>
-</section>
+<p class="legal" data-t="legal">Datialog es una herramienta de apoyo al análisis. El usuario es responsable de revisar los resultados antes de tomar decisiones. Con un proveedor de IA en la nube, la petición y un resumen de las columnas se envían a ese proveedor; con Ollama, todo queda en tu equipo.</p>
 
 <footer>
-  <div class="footer-logo">Datialog</div>
-  <div class="footer-links">
-    <a href="mailto:hola@datialog.app" id="footer-support">Soporte</a>
-    <a href="/terms.html" id="footer-terms">Términos y Condiciones</a>
-    <a href="/privacy.html" id="footer-privacy">Política de Privacidad</a>
-    <a href="#" id="footer-license">Licencia CC BY-NC 4.0</a>
+  <div class="wrap">
+    <a href="terms.html" data-t="ft_terms">Términos de uso</a>
+    <a href="privacy.html" data-t="ft_priv">Privacidad</a>
+    <a href="mailto:hola@datialog.app" data-t="ft_contact">Contacto</a>
+    <span class="copy">© Iván Pastor · 2026</span>
   </div>
-  <div class="footer-copy">© Iván Pastor · 2026</div>
 </footer>
 
 <script>
+const DOWNLOAD = 'https://github.com/datialog-app/datialog-web/releases/latest/download/Datialog-Setup.exe';
 const T = {
-  es: {
-    nav_features: 'Funcionalidades', nav_how: 'Cómo funciona', nav_pricing: 'Precios', nav_pypi: 'Python',
-    nav_req: 'Requisitos', nav_cta: 'Descargar →',
-    badge: 'IA local · Tus datos nunca salen',
-    h1_line1: 'Habla con', h1_line2: 'tus datos.', h1_em: 'En español.',
-    tagline: 'Datialog convierte tus <strong>CSVs, Excels y bases de datos</strong> en conversaciones. Sin código. Sin cloud. <strong>100% privado en tu ordenador.</strong>',
-    cta_buy: '⬇ Descargar gratis', cta_how: 'Ver cómo funciona',
-    trust1: 'Datos 100% locales', trust2: 'Sin suscripción cloud', trust3: 'Para investigadores y analistas',
-    feat_label: 'Funcionalidades',
-    feat_title: 'Todo lo que necesitas<br>para analizar datos sin código',
-    feat_sub: 'Diseñado para investigadores, analistas financieros y profesores que quieren extraer insights de sus datos sin depender de programadores.',
-    f1t: 'Lenguaje natural', f1p: 'Pregunta en español, inglés o francés. Datialog entiende lo que quieres y genera el código Python automáticamente.',
-    f2t: '100% privado', f2p: 'Tus datos nunca salen de tu ordenador. El modelo de IA corre en local con Ollama. Sin cloud, sin riesgos de GDPR.',
-    f3t: 'EDA automático', f3p: 'Genera informes de análisis exploratorio completos con un clic. Distribuciones, correlaciones, outliers y nulos.',
-    f4t: 'Visualizaciones', f4p: 'Gráficos interactivos con matplotlib, seaborn y plotly. Histogramas, scatter plots, heatmaps y más.',
-    f5t: 'Modo Chat', f5p: 'Pregunta teoría estadística, definiciones o metodología sin necesidad de tener datos cargados.',
-    f6t: 'Checkpoint & Undo', f6p: '¿Te equivocaste en una transformación? Vuelve atrás con un clic. Checkpoints automáticos de tu dataset.',
-    how_label: 'Cómo funciona', how_title: 'De cero a análisis<br>en 4 pasos',
-    s1t: 'Descarga', s1p: 'Descarga gratis el ZIP y ejecuta instalar.bat. Todo se instala automáticamente.',
-    s2t: 'Regístrate', s2p: 'Introduce tu email en datialog.app y recibe tu clave de acceso gratuita para 1 año.',
-    s3t: 'Analiza', s3p: 'Arrastra tu CSV, Excel, Stata o SAS. Pregunta en lenguaje natural y obtén resultados.',
-    s4t: 'Renueva', s4p: 'Al año vuelves a registrarte gratis. Si quieres apoyar el proyecto, invítanos a un café en ko-fi.com/datialog.',
-    price_label: 'Precios', price_title: 'Simple. Transparente.',
-    price_sub: 'Prueba 1 día gratis sin compromiso. El precio de 12.10€/año cubre únicamente los costes mínimos de dominio y servidor — no es un precio de mercado, es simbólico.',
-    trial_label: 'Acceso gratuito', trial_title: 'Gratis. Siempre.',
-    trial_sub: 'Datialog es gratuito. Pedimos tu email solo para gestionar el acceso y garantizar la estabilidad del servicio.',
-    trial_cta: 'Empezar trial →',
-    p1name: 'Gratis', p1price: 'Gratis', p1period: '1 año · con email',
-    p1f1: 'Acceso completo 1 año', p1f2: 'Modelos locales (Ollama)', p1f3: 'Todos los formatos',
-    p1f4: '', p1f5: 'Email de activación inmediato', p1btn: 'Registrarme gratis',
-    p2name: 'Suscripción', p2price: '12.10', p2period: 'año · IVA incluido · se renueva cada año',
-    p2f1: '1 dispositivo', p2f2: 'Ollama (local) + Groq + OpenAI + Claude*',
-    p2f3: 'EDA automático', p2f4: 'Consola Python integrada',
-    p2f5: 'Actualizaciones durante 1 año', p2f6: 'Soporte por email', p2btn: 'Suscribirse →',
-    api_disclaimer: '* El uso de APIs externas (OpenAI, Anthropic, Groq) requiere una clave de API propia de cada proveedor. Con estas APIs, los datos viajan a sus servidores. Para máxima privacidad usa Ollama en local.',
-    priv_label: 'Privacidad primero', priv_title: 'Tus datos son tuyos.', priv_em: 'Siempre.',
-    priv_p1: 'A diferencia de ChatGPT o herramientas cloud, Datialog procesa todo en tu ordenador. El modelo de IA corre en local con Ollama — ningún dato tuyo viaja a servidores externos.',
-    priv_p2: 'Ideal para datos sensibles: financieros, clínicos, empresariales o de investigación con restricciones de privacidad.',
-    stat1l: 'datos enviados a la nube', stat2l: 'formatos soportados', stat3l: 'idiomas disponibles', stat4l: 'consultas sin límite',
-    req_label: 'Requisitos del sistema', req_title: '¿Funciona en mi ordenador?',
-    req_sub: 'Datialog está diseñado para funcionar en ordenadores estándar. No necesitas un PC gaming ni GPU dedicada para empezar.',
-    req_min_label: 'Mínimo (Ollama local)', req_rec_label: 'Recomendado (máximo rendimiento)',
-    req_os_label: 'Sistema operativo:', req_os: 'Windows 10/11, macOS 12+, Ubuntu 20+',
-    req_ram_label: 'RAM:', req_ram: '8 GB mínimo (16 GB recomendado)',
-    req_disk_label: 'Disco:', req_disk: '10 GB libres (modelo IA ~2-4 GB)',
-    req_cpu_label: 'CPU:', req_cpu: 'Intel Core i5 / AMD Ryzen 5 o superior',
-    req_net_label: 'Internet:', req_net: 'Solo para instalación y activación de licencia',
-    req_min_note: '⏱ Con esta configuración los modelos responden en 10-30 segundos. Para mayor velocidad usa Groq (gratuito, online).',
-    req_os2_label: 'Sistema operativo:', req_os2: 'Windows 11, macOS 13+',
-    req_ram2_label: 'RAM:', req_ram2: '16-32 GB',
-    req_disk2_label: 'Disco:', req_disk2: 'SSD con 20 GB libres',
-    req_cpu2_label: 'CPU:', req_cpu2: 'Intel Core i7/i9, AMD Ryzen 7/9, Apple M1+',
-    req_gpu_label: 'GPU (opcional):', req_gpu: 'NVIDIA 8GB+ VRAM para máxima velocidad',
-    req_rec_note: '⚡ Con esta configuración los modelos responden en 2-5 segundos en local.',
-    req_tip_title: '¿Ordenador antiguo?',
-    req_tip_text: 'Puedes usar Datialog con Groq (gratuito) o las APIs de OpenAI y Anthropic sin instalar Ollama ni descargar modelos. Solo necesitas una conexión a internet y tu clave de API. Las respuestas son instantáneas.',
-    disclaimer_text: '<strong style="color:#6b7280">Aviso legal:</strong> Datialog es una herramienta de apoyo al análisis de datos. El autor no se responsabiliza de los resultados obtenidos, decisiones tomadas a partir de los mismos, ni de posibles errores en los análisis generados por los modelos de inteligencia artificial. El usuario es el único responsable del uso que haga de la herramienta y de la verificación de los resultados. Los modelos de IA pueden cometer errores — siempre contrasta los resultados antes de tomar decisiones importantes. <strong style="color:#6b7280">Privacidad:</strong> Cuando se utilizan modelos locales (Ollama, LM Studio) los datos no salen del dispositivo del usuario. Sin embargo, al usar APIs externas como OpenAI, Anthropic o Groq, las consultas y el contexto de los datos se envían a los servidores de dichos proveedores, perdiendo el carácter de privacidad local. El usuario asume la responsabilidad de esta elección y debe revisar las políticas de privacidad de cada proveedor antes de usar sus APIs con datos sensibles.',
-    videos_label: 'Demo', videos_title: 'Míralo en acción',
-    videos_sub: 'Vídeos con subtítulos en español e inglés',
-    video1_label: '📊 DEMO — Análisis de datos',
-    video1_desc: 'Carga un dataset financiero y analízalo en lenguaje natural.',
-    video2_label: '⚙️ INSTALACIÓN — Guía paso a paso',
-    video2_desc: 'Desde cero hasta Datialog funcionando en tu PC en minutos.',
-    terms_link: 'Términos y Condiciones',
-    privacy_link: 'Política de Privacidad',
-    footer_support: 'Soporte', footer_docs: 'Documentación', footer_license: 'Licencia CC BY-NC 4.0',
-    chat_label: 'Datialog · Natural AI Data Explorer',
-    chat_q1: '¿Cuál es el ROA medio por sector?', chat_q2: 'Ahora filtra solo las empresas exportadoras',
-    chat_placeholder: 'Escribe una pregunta sobre tus datos…', chat_code_label: 'Datialog · Código generado',
-  },
-  en: {
-    nav_features: 'Features', nav_how: 'How it works', nav_pricing: 'Pricing', nav_pypi: 'Python',
-    nav_req: 'Requirements', nav_cta: 'Download →',
-    badge: 'Local AI · Your data never leaves',
-    h1_line1: 'Talk to', h1_line2: 'your data.', h1_em: 'In plain English.',
-    tagline: 'Datialog turns your <strong>CSVs, Excel files and databases</strong> into conversations. No code. No cloud. <strong>100% private on your computer.</strong>',
-    cta_buy: '⬇ Download free', cta_how: 'See how it works',
-    trust1: '100% local data', trust2: 'No cloud subscription', trust3: 'For researchers & analysts',
-    feat_label: 'Features',
-    feat_title: 'Everything you need<br>to analyze data without code',
-    feat_sub: 'Designed for researchers, financial analysts and professors who want to extract insights from their data without depending on developers.',
-    f1t: 'Natural language', f1p: 'Ask in Spanish, English or French. Datialog understands what you want and generates Python code automatically.',
-    f2t: '100% private', f2p: 'Your data never leaves your computer. The AI model runs locally with Ollama. No cloud, no GDPR risks.',
-    f3t: 'Automatic EDA', f3p: 'Generate complete exploratory analysis reports with one click. Distributions, correlations, outliers and nulls.',
-    f4t: 'Visualizations', f4p: 'Interactive charts with matplotlib, seaborn and plotly. Histograms, scatter plots, heatmaps and more.',
-    f5t: 'Chat mode', f5p: 'Ask statistical theory, definitions or methodology without needing data loaded.',
-    f6t: 'Checkpoint & Undo', f6p: 'Made a mistake in a transformation? Go back with one click. Automatic checkpoints of your dataset.',
-    how_label: 'How it works', how_title: 'From zero to analysis<br>in 4 steps',
-    s1t: 'Download', s1p: 'Download the ZIP for free and run instalar.bat. Everything installs automatically.',
-    s2t: 'Register', s2p: 'Enter your email at datialog.app and receive your free access key for 1 year.',
-    s3t: 'Analyze', s3p: 'Drag your CSV, Excel, Stata or SAS. Ask in plain language and get results.',
-    s4t: 'Renew', s4p: 'After one year, register again for free. If you want to support the project, buy us a coffee at ko-fi.com/datialog.',
-    price_label: 'Pricing', price_title: 'Free. Always.',
-    price_sub: 'Datialog is free. Register with your email and get full access for 1 year. ',
-    trial_label: 'Free access', trial_title: 'Free. Always.',
-    trial_sub: 'Datialog is free. We only ask for your email to manage access and ensure service stability.',
-    trial_cta: 'Get access →',
-    p1name: 'Free', p1price: 'Free', p1period: '1 year · email only',
-    p1f1: 'Full access for 1 year', p1f2: 'Local models (Ollama)', p1f3: 'All formats',
-    p1f4: '', p1f5: 'Instant activation email', p1btn: 'Register free',
-    p2name: 'Subscription', p2price: '12.10', p2period: 'year · VAT incl. · renewed annually',
-    p2f1: '1 device', p2f2: 'Ollama (local) + Groq + OpenAI + Claude*',
-    p2f3: 'Automatic EDA', p2f4: 'Integrated Python console',
-    p2f5: '1 year of updates', p2f6: 'Email support', p2btn: 'Register free →',
-    api_disclaimer: '* Using external APIs (OpenAI, Anthropic, Groq) requires your own API key from each provider. With these APIs, your query data travels to their servers. For maximum privacy use Ollama locally.',
-    priv_label: 'Privacy first', priv_title: 'Your data is yours.', priv_em: 'Always.',
-    priv_p1: 'Unlike ChatGPT or cloud tools, Datialog processes everything on your computer. The AI model runs locally with Ollama — none of your data travels to external servers.',
-    priv_p2: 'Ideal for sensitive data: financial, clinical, business or research data with privacy restrictions.',
-    stat1l: 'data sent to cloud', stat2l: 'supported formats', stat3l: 'available languages', stat4l: 'unlimited queries',
-    req_label: 'System requirements', req_title: 'Will it run on my computer?',
-    req_sub: 'Datialog is designed to run on standard computers. You do not need a gaming PC or dedicated GPU to get started.',
-    req_min_label: 'Minimum (local Ollama)', req_rec_label: 'Recommended (maximum performance)',
-    req_os_label: 'Operating system:', req_os: 'Windows 10/11, macOS 12+, Ubuntu 20+',
-    req_ram_label: 'RAM:', req_ram: '8 GB minimum (16 GB recommended)',
-    req_disk_label: 'Storage:', req_disk: '10 GB free (AI model ~2-4 GB)',
-    req_cpu_label: 'CPU:', req_cpu: 'Intel Core i5 / AMD Ryzen 5 or better',
-    req_net_label: 'Internet:', req_net: 'Only for installation and license activation',
-    req_min_note: '⏱ With this setup models respond in 10-30 seconds. For faster responses use Groq (free, online).',
-    req_os2_label: 'Operating system:', req_os2: 'Windows 11, macOS 13+',
-    req_ram2_label: 'RAM:', req_ram2: '16-32 GB',
-    req_disk2_label: 'Storage:', req_disk2: 'SSD with 20 GB free',
-    req_cpu2_label: 'CPU:', req_cpu2: 'Intel Core i7/i9, AMD Ryzen 7/9, Apple M1+',
-    req_gpu_label: 'GPU (optional):', req_gpu: 'NVIDIA 8GB+ VRAM for maximum speed',
-    req_rec_note: '⚡ With this setup local models respond in 2-5 seconds.',
-    req_tip_title: 'Older computer?',
-    req_tip_text: 'You can use Datialog with Groq (free) or OpenAI and Anthropic APIs without installing Ollama or downloading models. You just need an internet connection and your API key. Responses are instant.',
-    disclaimer_text: '<strong style="color:#6b7280">Legal notice:</strong> Datialog is a data analysis support tool. The author is not responsible for the results obtained, decisions made based on them, or possible errors in analyses generated by artificial intelligence models. The user is solely responsible for their use of the tool and for verifying results. AI models can make mistakes — always verify results before making important decisions. <strong style="color:#6b7280">Privacy:</strong> When using local models (Ollama, LM Studio) data does not leave the user device. However, when using external APIs such as OpenAI, Anthropic or Groq, queries and data context are sent to those providers servers, losing the local privacy guarantee. The user assumes responsibility for this choice and should review each provider privacy policy before using their APIs with sensitive data.',
-    videos_label: 'Demo', videos_title: 'See it in action',
-    videos_sub: 'Videos with Spanish and English subtitles',
-    video1_label: '📊 DEMO — Data analysis',
-    video1_desc: 'Load a financial dataset and analyze it in natural language.',
-    video2_label: '⚙️ INSTALLATION — Step by step guide',
-    video2_desc: 'From scratch to Datialog running on your PC in minutes.',
-    terms_link: 'Terms & Conditions',
-    privacy_link: 'Privacy Policy',
-    footer_support: 'Support', footer_docs: 'Documentation', footer_license: 'CC BY-NC 4.0 License',
-    chat_label: 'Datialog · Natural AI Data Explorer',
-    chat_q1: 'What is the average ROA by sector?', chat_q2: 'Now filter only exporting companies',
-    chat_placeholder: 'Ask a question about your data…', chat_code_label: 'Datialog · Generated code',
-  },
-
-};
-
-let lang = 'es';
-
-function setLang(l) {
-  lang = l;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === l.toUpperCase()));
-  applyTranslations();
+en: {
+ nav_features:'Features',nav_video:'Video',nav_how:'Get started',nav_req:'Requirements',nav_guide:'Guide',nav_dl:'Download',
+ hero_kicker:'Data analysis in natural language',hero_title:'Talk to your data.',
+ hero_lead:'Type what you want to know and Datialog works it out: statistics, charts and machine learning, with the Python code in plain view. No programming, and your data never leaves your computer.',
+ chip_local:'100% local',chip_free:'Free, no sign-up',cta_dl:'Download for Windows',cta_video:'Watch the video',
+ hero_note:'Version 2.7 · Windows 10 and 11 (64-bit) · Installs without administrator rights',
+ feat_kicker:'What you can do',feat_title:'From descriptive statistics to advanced models.',feat_sub:'A broad catalogue of analyses that run instantly, with or without AI. Every result includes the code that produces it.',
+ f1t:'Ask in your own words',f1p:'Type the request as you would say it, typos included. If it is ambiguous, Datialog suggests the possible options.',f1e:'mean of nota_final by grupo',
+ f2t:'Visible code',f2p:'Everything comes from pandas, statsmodels and scikit-learn. Review the code, edit it in the console or export the whole script.',
+ f3t:'Complete statistics',f3p:'Descriptives, hypothesis tests, ANOVA, correlation, regression, logit and probit, panel data, time series and survival models.',
+ f4t:'Machine learning',f4p:'Classification and regression with train/test split, cross-validation, model comparison, variable importance and saved models.',
+ f5t:'Ready-to-use charts',f5p:'Histograms, box plots, scatter, bar, line charts and heat maps. Customise colours and titles and download as PNG, SVG or PDF.',
+ f6t:'Data preparation',f6p:'Filter, impute, create variables, bins and dummies, with undo and checkpoints. You decide whether a change goes to the current dataset or a new one.',
+ vid_kicker:'Datialog in one minute',vid_title:'See it in action.',vid_sub:'A quick tour of what Datialog does (in Spanish).',
+ gal_kicker:'How it looks',gal_title:'Clear results, no code to write.',gal_sub:'Sortable tables, downloadable charts and models evaluated with standard metrics and charts.',
+ g1:'Means by group, with the code that computes them.',g2:'Customisable, downloadable charts.',g3:'Full evaluation of a classification model.',
+ priv_kicker:'Privacy',priv_title:'Your data stays on your computer.',
+ priv_sub:'Datialog runs locally. AI is optional: use a model on your own machine with Ollama or, if you choose, ChatGPT, Claude, Gemini or Groq with your key. In safe mode, AI-proposed code never runs without your permission, and libraries are never installed without asking.',
+ s1:'data sent to the cloud by default',s2:'no licences or subscriptions',s3:'languages: interface, results and requests',s4:'formats: CSV, Excel, Parquet, JSON, Stata, SAS',
+ how_kicker:'Get started',how_title:'Up and running in two minutes.',how_sub:'A single installer with everything included. No need to install Python or anything else.',
+ st1t:'Download',st1p:'Download the Windows installer from this page.',
+ st2t:'Install',st2p:'If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. This is common with new programs.',
+ st3t:'Load your data',st3p:'Drag a CSV, Excel, Parquet, JSON, Stata or SAS file onto the side panel.',
+ st4t:'Ask',st4p:'Type what you want to know or use the menus. The result arrives instantly.',
+ who_kicker:'Who it is for',who_title:'For anyone who works with data.',
+ w1t:'Students',w1p:'Practise statistics without fighting the syntax, and learn by seeing the code behind every result.',
+ w2t:'Professionals',w2p:'Explore, clean and model work data without it leaving your machine, and reuse the code.',
+ w3t:'Academics',w3p:'Reproducible analyses for research and teaching: regression, panel data, time series and more.',
+ req_kicker:'Requirements',req_title:'Runs on an ordinary laptop.',r_min:'Minimum',r_rec:'Recommended',r_os:'System',r_ram:'Memory',r_ram2:'16 GB, if you use local AI with 7B models',
+ r_disk:'Disk',r_disk1:'Space for the application',r_disk2:'2 to 5 GB more for a local AI model',r_ai:'AI',r_ai1:'Not required',r_ai2:'Ollama with qwen2.5-coder:3b, or your key for a cloud provider',
+ guide_kicker:'User guide',guide_title:'Everything explained, step by step.',guide_sub:'A complete guide with screenshots and examples you can try with the included data.',
+ final_sub:'Free · For Windows · No sign-up. If you find it useful, you can support the project with a coffee.',cta_kofi:'Buy me a coffee',
+ legal:'Datialog is a tool that supports analysis. Users are responsible for checking results before making decisions. With a cloud AI provider, the request and a summary of the columns are sent to that provider; with Ollama, everything stays on your machine.',
+ ft_terms:'Terms of use',ft_priv:'Privacy',ft_contact:'Contact'
+},
+fr: {
+ nav_features:'Fonctions',nav_video:'Vidéo',nav_how:'Démarrer',nav_req:'Configuration',nav_guide:'Guide',nav_dl:'Télécharger',
+ hero_kicker:'Analyse de données en langage naturel',hero_title:'Parlez à vos données.',
+ hero_lead:'Écrivez ce que vous voulez savoir et Datialog le calcule : statistiques, graphiques et apprentissage automatique, avec le code Python visible. Sans programmer et sans que vos données quittent votre ordinateur.',
+ chip_local:'100 % local',chip_free:'Gratuit et sans inscription',cta_dl:'Télécharger pour Windows',cta_video:'Voir la vidéo',
+ hero_note:'Version 2.7 · Windows 10 et 11 (64 bits) · Installation sans droits d’administrateur',
+ feat_kicker:'Ce que vous pouvez faire',feat_title:'Du descriptif au modèle avancé.',feat_sub:'Un large catalogue d’analyses qui s’exécutent instantanément, avec ou sans IA. Chaque résultat inclut le code qui le produit.',
+ f1t:'Demandez avec vos mots',f1p:'Écrivez la requête comme vous la diriez, même avec des fautes. Si elle est ambiguë, Datialog propose les options possibles.',f1e:'moyenne de nota_final par grupo',
+ f2t:'Code visible',f2p:'Tout provient de pandas, statsmodels et scikit-learn. Vérifiez le code, modifiez-le dans la console ou exportez le script complet.',
+ f3t:'Statistiques complètes',f3p:'Descriptifs, tests d’hypothèses, ANOVA, corrélation, régression, logit et probit, données de panel, séries temporelles et modèles de survie.',
+ f4t:'Apprentissage automatique',f4p:'Classification et régression avec partition apprentissage/test, validation croisée, comparaison de modèles, importance des variables et modèles enregistrés.',
+ f5t:'Graphiques prêts à l’emploi',f5p:'Histogrammes, boîtes à moustaches, nuages de points, barres, lignes et cartes de chaleur. Personnalisez couleurs et titres et téléchargez en PNG, SVG ou PDF.',
+ f6t:'Préparation des données',f6p:'Filtrez, imputez, créez des variables, des tranches et des indicatrices, avec annulation et points de contrôle. Vous choisissez si la modification va dans le jeu actuel ou dans un nouveau.',
+ vid_kicker:'Datialog en une minute',vid_title:'Voyez-le en action.',vid_sub:'Un tour rapide de ce que fait Datialog (en espagnol).',
+ gal_kicker:'À quoi il ressemble',gal_title:'Des résultats clairs, sans écrire de code.',gal_sub:'Tableaux triables, graphiques téléchargeables et modèles évalués avec des métriques et graphiques standard.',
+ g1:'Moyennes par groupe, avec le code qui les calcule.',g2:'Graphiques personnalisables et téléchargeables.',g3:'Évaluation complète d’un modèle de classification.',
+ priv_kicker:'Confidentialité',priv_title:'Vos données restent sur votre ordinateur.',
+ priv_sub:'Datialog fonctionne en local. L’IA est facultative : utilisez un modèle sur votre propre machine avec Ollama ou, si vous le souhaitez, ChatGPT, Claude, Gemini ou Groq avec votre clé. En mode sûr, le code proposé par l’IA ne s’exécute jamais sans votre autorisation, et aucune bibliothèque n’est installée sans demander.',
+ s1:'donnée envoyée au cloud par défaut',s2:'sans licence ni abonnement',s3:'langues : interface, résultats et requêtes',s4:'formats : CSV, Excel, Parquet, JSON, Stata, SAS',
+ how_kicker:'Démarrer',how_title:'Opérationnel en deux minutes.',how_sub:'Un seul installateur, tout compris. Inutile d’installer Python ou autre chose.',
+ st1t:'Téléchargez',st1p:'Téléchargez l’installateur Windows depuis cette page.',
+ st2t:'Installez',st2p:'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même ». C’est courant pour les nouveaux programmes.',
+ st3t:'Chargez vos données',st3p:'Faites glisser un fichier CSV, Excel, Parquet, JSON, Stata ou SAS sur le panneau latéral.',
+ st4t:'Demandez',st4p:'Écrivez ce que vous voulez savoir ou utilisez les menus. Le résultat arrive instantanément.',
+ who_kicker:'Pour qui',who_title:'Pour tous ceux qui travaillent avec des données.',
+ w1t:'Étudiants',w1p:'Pratiquez les statistiques sans vous battre avec la syntaxe, et apprenez en voyant le code de chaque résultat.',
+ w2t:'Professionnels',w2p:'Explorez, nettoyez et modélisez vos données de travail sans qu’elles quittent votre machine, et réutilisez le code.',
+ w3t:'Universitaires',w3p:'Des analyses reproductibles pour la recherche et l’enseignement : régression, panel, séries temporelles et plus.',
+ req_kicker:'Configuration requise',req_title:'Fonctionne sur un portable ordinaire.',r_min:'Minimum',r_rec:'Recommandé',r_os:'Système',r_ram:'Mémoire',r_ram2:'16 Go, si vous utilisez l’IA locale avec des modèles 7B',
+ r_disk:'Disque',r_disk1:'Espace pour l’application',r_disk2:'2 à 5 Go de plus pour un modèle d’IA local',r_ai:'IA',r_ai1:'Non nécessaire',r_ai2:'Ollama avec qwen2.5-coder:3b, ou votre clé d’un fournisseur cloud',
+ guide_kicker:'Guide d’utilisation',guide_title:'Tout est expliqué, étape par étape.',guide_sub:'Un guide complet avec captures et exemples à essayer avec les données incluses.',
+ final_sub:'Gratuit · Pour Windows · Sans inscription. S’il vous est utile, vous pouvez soutenir le projet avec un café.',cta_kofi:'Offrir un café',
+ legal:'Datialog est un outil d’aide à l’analyse. L’utilisateur est responsable de vérifier les résultats avant de prendre des décisions. Avec un fournisseur d’IA dans le cloud, la requête et un résumé des colonnes sont envoyés à ce fournisseur ; avec Ollama, tout reste sur votre machine.',
+ ft_terms:'Conditions d’utilisation',ft_priv:'Confidentialité',ft_contact:'Contact'
+}};
+const ES = {};
+document.querySelectorAll('[data-t]').forEach(e => ES[e.dataset.t] = e.textContent);
+T.es = ES;
+const TITLES = {es:'Datialog · Habla con tus datos', en:'Datialog · Talk to your data', fr:'Datialog · Parlez à vos données'};
+function setLang(l){
+  if(!T[l]) l='es';
+  document.documentElement.lang = l;
+  document.title = TITLES[l];
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[l][e.dataset.t]; if (v) e.textContent = v; });
+  document.querySelectorAll('[data-img]').forEach(e => e.src = 'assets/img/' + l + '/' + e.dataset.img + '.webp');
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  try { localStorage.setItem('datialog-lang', l); } catch (e) {}
 }
-
-async function requestTrial() {
-  const email = document.getElementById('trial-email').value.trim();
-  const msg = document.getElementById('trial-msg');
-  const btn = document.getElementById('trial-btn');
-  if (!email || !email.includes('@')) {
-    msg.style.color = '#fca5a5';
-    msg.textContent = '⚠ Introduce un email válido';
-    return;
-  }
-  btn.textContent = '⏳ Enviando…';
-  btn.disabled = true;
-  try {
-    const resp = await fetch('https://datialog-license-server-production.up.railway.app/v1/trial', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email: email})
-    });
-    const d = await resp.json();
-    if (d.success) {
-      msg.style.color = '#86efac';
-      msg.textContent = '✓ ¡Email enviado! Revisa tu bandeja de entrada.';
-      btn.textContent = '✓ Enviado';
-    } else {
-      msg.style.color = '#fca5a5';
-      msg.textContent = d.message || 'Error al procesar la solicitud';
-      btn.textContent = 'Empezar trial →';
-      btn.disabled = false;
-    }
-  } catch(e) {
-    msg.style.color = '#fca5a5';
-    msg.textContent = 'Error de conexión. Inténtalo de nuevo.';
-    btn.textContent = 'Empezar trial →';
-    btn.disabled = false;
-  }
-}
-
-function applyTranslations() {
-  const t = T[lang];
-  // Nav
-  document.querySelectorAll('[data-i]').forEach(el => {
-    const k = el.getAttribute('data-i');
-    if (t[k] !== undefined) el.innerHTML = t[k];
-  });
-  // Hero
-  const _el_badge = document.getElementById('badge'); if(_el_badge) _el_badge.textContent = t.badge || '';
-  const _el_h1_line1 = document.getElementById('h1-line1'); if(_el_h1_line1) _el_h1_line1.textContent = t.h1_line1 || '';
-  const _el_h1_line2 = document.getElementById('h1-line2'); if(_el_h1_line2) _el_h1_line2.textContent = t.h1_line2 || '';
-  const _el_h1_em = document.getElementById('h1-em'); if(_el_h1_em) _el_h1_em.textContent = t.h1_em || '';
-  const _taglineEl = document.getElementById('tagline'); if(_taglineEl) _taglineEl.innerHTML = t.tagline || '';
-  const _el_cta_buy = document.getElementById('cta-buy'); if(_el_cta_buy) _el_cta_buy.textContent = t.cta_buy || '';
-  const _el_nav_cta_btn = document.getElementById('nav-cta-btn');
-  const pypiTexts = {
-    es: {
-      title: 'Instala Datialog con pip',
-      sub: 'Si ya tienes Python instalado, puedes lanzar Datialog en una sola línea. Funciona con modelos locales vía Ollama (sin internet, tus datos no salen) o con APIs externas como Groq, OpenAI o Anthropic.',
-      step1: 'Paso 1 — Instalar', step1desc: 'Compatible con Python 3.10–3.13 en Windows. Para modelos locales, instala también <a href="https://ollama.com" target="_blank" style="color:var(--accent)">Ollama</a>.',
-      step2: 'Paso 2 — Lanzar', step2desc: 'Se abre el navegador automáticamente y aparece un icono en la bandeja del sistema.',
-      opts: 'Opciones adicionales', opt1: 'Puerto personalizado', opt2: 'Sin icono en bandeja', opt3: 'Ver versión',
-      note: 'Gratuito · Sin registro · Código protegido con Cython'
-    },
-    en: {
-      title: 'Install Datialog with pip',
-      sub: 'If you already have Python installed, you can launch Datialog in one line. Works with local models via Ollama (offline, your data never leaves) or external APIs like Groq, OpenAI or Anthropic.',
-      step1: 'Step 1 — Install', step1desc: 'Compatible with Python 3.10–3.13 on Windows. For local models, also install <a href="https://ollama.com" target="_blank" style="color:var(--accent)">Ollama</a>.',
-      step2: 'Step 2 — Launch', step2desc: 'Browser opens automatically and a tray icon appears in the system tray.',
-      opts: 'Additional options', opt1: 'Custom port', opt2: 'No tray icon', opt3: 'Show version',
-      note: 'Free · No registration · Code protected with Cython'
-    }
-  };
-  const pt = pypiTexts[lang] || pypiTexts.es;
-  const _setEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  _setEl('pypi-title', pt.title); _setEl('pypi-sub', pt.sub);
-  _setEl('pypi-step1-label', pt.step1); _setEl('pypi-step1-desc', pt.step1desc);
-  _setEl('pypi-step2-label', pt.step2); _setEl('pypi-step2-desc', pt.step2desc);
-  _setEl('pypi-opts-label', pt.opts); _setEl('pypi-opt1', pt.opt1); _setEl('pypi-opt2', pt.opt2); _setEl('pypi-opt3', pt.opt3);
-  _setEl('pypi-note', pt.note);
-  _setEl('pypi-req-local-label', lang === 'en' ? 'Local models (recommended)' : 'Modelos locales (recomendado)');
-  _setEl('pypi-req-local', lang === 'en' ? 'Install Ollama + a model (e.g. qwen2.5-coder:3b). Your data never leaves your machine. Free and unlimited.' : 'Instala Ollama + modelo (ej. qwen2.5-coder:3b). Tus datos no salen del ordenador. Gratis y sin límites.');
-  _setEl('pypi-req-api-label', lang === 'en' ? 'External APIs (faster)' : 'APIs externas (más velocidad)');
-  _setEl('pypi-req-api', lang === 'en' ? 'Connect Groq (free), OpenAI or Anthropic by entering your API key in the app. Queries and data context are sent to their servers.' : 'Conecta con Groq (gratuito), OpenAI o Anthropic introduciendo tu API key en la app. Las consultas y contexto de datos se envían a sus servidores.'); if(_el_nav_cta_btn) _el_nav_cta_btn.textContent = (lang === 'en' ? '⬇ Download' : '⬇ Descargar');
-  const _el_cta_how = document.getElementById('cta-how'); if(_el_cta_how) _el_cta_how.textContent = t.cta_how || '';
-  const _el_trust1 = document.getElementById('trust1'); if(_el_trust1) _el_trust1.textContent = t.trust1 || '';
-  const _el_trust2 = document.getElementById('trust2'); if(_el_trust2) _el_trust2.textContent = t.trust2 || '';
-  const _el_trust3 = document.getElementById('trust3'); if(_el_trust3) _el_trust3.textContent = t.trust3 || '';
-  // Features
-  const _el_feat_label = document.getElementById('feat-label'); if(_el_feat_label) _el_feat_label.textContent = t.feat_label || '';
-  const _el2_feat_title = document.getElementById('feat-title'); if(_el2_feat_title) _el2_feat_title.innerHTML = t.feat_title || '';
-  const _el_feat_sub = document.getElementById('feat-sub'); if(_el_feat_sub) _el_feat_sub.textContent = t.feat_sub || '';
-  for (let i=1;i<=6;i++) {
-    const ft = document.getElementById('f'+i+'t'); if(ft) ft.textContent = t['f'+i+'t'] || '';
-    const fp = document.getElementById('f'+i+'p'); if(fp) fp.textContent = t['f'+i+'p'] || '';
-  }
-  // How
-  const _el_how_label = document.getElementById('how-label'); if(_el_how_label) _el_how_label.textContent = t.how_label || '';
-  const _el2_how_title = document.getElementById('how-title'); if(_el2_how_title) _el2_how_title.innerHTML = t.how_title || '';
-  for (let i=1;i<=4;i++) {
-    const st = document.getElementById('s'+i+'t'); if(st) st.textContent = t['s'+i+'t'] || '';
-    const sp = document.getElementById('s'+i+'p'); if(sp) sp.textContent = t['s'+i+'p'] || '';
-  }
-  // Pricing
-  const _el_price_label = document.getElementById('price-label'); if(_el_price_label) _el_price_label.textContent = t.price_label || '';
-  const _el_price_title = document.getElementById('price-title'); if(_el_price_title) _el_price_title.textContent = t.price_title || '';
-  const _el_price_sub = document.getElementById('price-sub'); if(_el_price_sub) _el_price_sub.textContent = t.price_sub || '';
-  // Trial banner
-  if (t.trial_label) {
-    const tl = document.getElementById('trial-label'); if(tl) tl.textContent = t.trial_label;
-    const tt = document.getElementById('trial-title'); if(tt) tt.textContent = t.trial_title;
-    const ts = document.getElementById('trial-sub'); if(ts) ts.textContent = t.trial_sub;
-    const tb = document.getElementById('trial-btn'); if(tb) tb.textContent = t.trial_cta;
-  }
-  if (t.api_disclaimer) {
-    const ad = document.getElementById('api-disclaimer'); if(ad) ad.textContent = t.api_disclaimer;
-  }
-  for (let i=1;i<=2;i++) {
-    const nameEl = document.getElementById('p'+i+'name'); if(nameEl) nameEl.textContent = t['p'+i+'name'] || '';
-    const priceEl = document.getElementById('p'+i+'price');
-    if (priceEl) {
-      const pv = t['p'+i+'price'] || '';
-      if (pv === 'Gratis' || pv === 'Free' || pv === 'Gratuit') {
-        priceEl.innerHTML = pv;
-      } else {
-        priceEl.innerHTML = '<sup>€</sup>'+pv;
-      }
-    }
-    const periodEl = document.getElementById('p'+i+'period'); if(periodEl) periodEl.textContent = t['p'+i+'period'] || '';
-    const btnEl = document.getElementById('p'+i+'btn'); if(btnEl) btnEl.textContent = t['p'+i+'btn'] || '';
-    const maxf = i===1?5:6;
-    for (let j=1;j<=maxf;j++) {
-      const el = document.getElementById('p'+i+'f'+j);
-      if (el && t['p'+i+'f'+j]) el.textContent = t['p'+i+'f'+j];
-    }
-  }
-  // Privacy
-  const _el_priv_label = document.getElementById('priv-label'); if(_el_priv_label) _el_priv_label.textContent = t.priv_label || '';
-  const _el_priv_title = document.getElementById('priv-title'); if(_el_priv_title) _el_priv_title.textContent = t.priv_title || '';
-  const _el_priv_em = document.getElementById('priv-em'); if(_el_priv_em) _el_priv_em.textContent = t.priv_em || '';
-  const _el_priv_p1 = document.getElementById('priv-p1'); if(_el_priv_p1) _el_priv_p1.textContent = t.priv_p1 || '';
-  const _el_priv_p2 = document.getElementById('priv-p2'); if(_el_priv_p2) _el_priv_p2.textContent = t.priv_p2 || '';
-  const _el_stat1l = document.getElementById('stat1l'); if(_el_stat1l) _el_stat1l.textContent = t.stat1l || '';
-  const _el_stat2l = document.getElementById('stat2l'); if(_el_stat2l) _el_stat2l.textContent = t.stat2l || '';
-  const _el_stat3l = document.getElementById('stat3l'); if(_el_stat3l) _el_stat3l.textContent = t.stat3l || '';
-  const _el_stat4l = document.getElementById('stat4l'); if(_el_stat4l) _el_stat4l.textContent = t.stat4l || '';
-  // Footer
-  // Requirements
-  // Videos
-  var _vl = document.getElementById('videos-label'); if(_vl) _vl.textContent = t.videos_label || '';
-  var _vt = document.getElementById('videos-title'); if(_vt) _vt.textContent = t.videos_title || '';
-  var _vs = document.getElementById('videos-sub'); if(_vs) _vs.textContent = t.videos_sub || '';
-  var _v1l = document.getElementById('video1-label'); if(_v1l) _v1l.textContent = t.video1_label || '';
-  var _v1d = document.getElementById('video1-desc'); if(_v1d) _v1d.textContent = t.video1_desc || '';
-  var _v2l = document.getElementById('video2-label'); if(_v2l) _v2l.textContent = t.video2_label || '';
-  var _v2d = document.getElementById('video2-desc'); if(_v2d) _v2d.textContent = t.video2_desc || '';
-  var reqIds = ['req-label','req-title','req-sub','req-min-label','req-rec-label',
-    'req-os-label','req-os','req-ram-label','req-ram','req-disk-label','req-disk',
-    'req-cpu-label','req-cpu','req-net-label','req-net','req-min-note',
-    'req-os2-label','req-os2','req-ram2-label','req-ram2','req-disk2-label','req-disk2',
-    'req-cpu2-label','req-cpu2','req-gpu-label','req-gpu','req-rec-note',
-    'req-tip-title','req-tip-text'];
-  reqIds.forEach(function(id) {
-    var key = id.replace(/-/g,'_').replace('req_','req-').replace(/-/g,'_');
-    var k2 = id.replace(/-/g,'_');
-    var el = document.getElementById(id);
-    if (el && t[k2]) el.textContent = t[k2];
-  });
-  const _disc = document.getElementById('disclaimer-text'); if(_disc && t.disclaimer_text) _disc.innerHTML = t.disclaimer_text;
-  const _el_footer_support = document.getElementById('footer-support'); if(_el_footer_support) _el_footer_support.textContent = t.footer_support || '';
-  const _el_footer_terms = document.getElementById('footer-terms'); if(_el_footer_terms) _el_footer_terms.textContent = t.terms_link || '';
-  const _el_footer_privacy = document.getElementById('footer-privacy'); if(_el_footer_privacy) _el_footer_privacy.textContent = t.privacy_link || '';
-  const _el_footer_docs = document.getElementById('footer-docs'); if(_el_footer_docs) _el_footer_docs.textContent = t.footer_docs || '';
-  const _el_footer_license = document.getElementById('footer-license'); if(_el_footer_license) _el_footer_license.textContent = t.footer_license || '';
-  // Chat mockup
-  const _el_chat_label = document.getElementById('chat-label'); if(_el_chat_label) _el_chat_label.textContent = t.chat_label || '';
-  const _el_chat_q1 = document.getElementById('chat-q1'); if(_el_chat_q1) _el_chat_q1.textContent = t.chat_q1 || '';
-  const _el_chat_q2 = document.getElementById('chat-q2'); if(_el_chat_q2) _el_chat_q2.textContent = t.chat_q2 || '';
-  const _el_chat_placeholder = document.getElementById('chat-placeholder'); if(_el_chat_placeholder) _el_chat_placeholder.textContent = t.chat_placeholder || '';
-  const _el_chat_code_label = document.getElementById('chat-code-label'); if(_el_chat_code_label) _el_chat_code_label.textContent = t.chat_code_label || '';
-}
+document.querySelectorAll('.dl').forEach(a => a.href = DOWNLOAD);
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+let saved = null;
+try { saved = localStorage.getItem('datialog-lang'); } catch (e) {}
+const nav = (navigator.language || 'es').slice(0, 2);
+setLang(saved || (T[nav] ? nav : 'es'));
 </script>
 </body>
 </html>
