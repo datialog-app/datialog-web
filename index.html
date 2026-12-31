@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <meta property="og:title" content="Datialog · Habla con tus datos">
 <meta property="og:description" content="Análisis de datos en lenguaje natural, 100 % local, gratis y sin registro.">
-<meta property="og:image" content="https://datialog.app/assets/media/poster.jpg">
+<meta property="og:image" content="https://datialog.app/media/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -194,7 +194,7 @@ footer .copy{margin-left:auto}
     <div class="kicker" data-t="vid_kicker">Datialog en un minuto</div>
     <h2 data-t="vid_title">Míralo en acción.</h2>
     <p class="sub" data-t="vid_sub">Un recorrido rápido por lo que hace Datialog.</p>
-    <div class="video"><video id="promo" controls preload="none" poster="assets/media/poster.jpg" src="assets/media/datialog-promo.mp4"></video></div>
+    <div class="video"><video id="promo" controls preload="none" poster="media/poster.jpg" src="media/datialog-promo.mp4"></video></div>
   </div>
 </section>
 
@@ -269,9 +269,9 @@ footer .copy{margin-left:auto}
       <h2 data-t="guide_title">Todo explicado, paso a paso.</h2>
       <p class="sub" style="margin-bottom:24px" data-t="guide_sub">Guía completa con capturas y ejemplos que puedes probar con los datos incluidos.</p>
       <div class="docs">
-        <a href="assets/docs/Datialog-guia-ES.pdf" target="_blank" rel="noopener">Guía de uso <span>PDF · ES</span></a>
-        <a href="assets/docs/Datialog-guide-EN.pdf" target="_blank" rel="noopener">User guide <span>PDF · EN</span></a>
-        <a href="assets/docs/Datialog-guide-FR.pdf" target="_blank" rel="noopener">Guide d’utilisation <span>PDF · FR</span></a>
+        <a href="Datialog-guia-ES.pdf" target="_blank" rel="noopener">Guía de uso <span>PDF · ES</span></a>
+        <a href="Datialog-guide-EN.pdf" target="_blank" rel="noopener">User guide <span>PDF · EN</span></a>
+        <a href="Datialog-guide-FR.pdf" target="_blank" rel="noopener">Guide d’utilisation <span>PDF · FR</span></a>
       </div>
     </div>
   </div>
@@ -394,8 +394,8 @@ function setLang(l){
   document.querySelectorAll('[data-img]').forEach(e => e.src = 'assets/img/' + l + '/' + e.dataset.img + '.webp');
   document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
   const v = document.getElementById('promo'), sfx = l === 'es' ? '' : '-' + l;
-  const src = 'assets/media/datialog-promo' + sfx + '.mp4';
-  if (v && !v.src.endsWith(src)) { v.pause(); v.src = src; v.poster = 'assets/media/poster' + sfx + '.jpg'; }
+  const src = 'media/datialog-promo' + sfx + '.mp4';
+  if (v && !v.src.endsWith(src)) { v.pause(); v.src = src; v.poster = 'media/poster' + sfx + '.jpg'; }
   try { localStorage.setItem('datialog-lang', l); } catch (e) {}
 }
 document.querySelectorAll('.dl').forEach(a => a.href = DOWNLOAD);
