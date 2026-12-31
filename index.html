@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Datialog · Habla con tus datos</title>
-<meta name="description" content="Datialog: análisis de datos en lenguaje natural, 100 % local, gratis y sin registro. Estadística, gráficos y machine learning con código Python visible. Español, English, Français.">
+<meta name="description" content="Datialog: análisis de datos en lenguaje natural para cualquiera, vengas de SPSS, Stata, R, MATLAB o Excel. 100 % local, gratis y sin registro. Estadística, gráficos y machine learning con código Python visible. Español, English, Français.">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <meta property="og:title" content="Datialog · Habla con tus datos">
@@ -98,6 +98,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(
 footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 footer a{color:var(--ink2);text-decoration:none}
 footer .copy{margin-left:auto}
+@media(max-width:1180px){.nav-links{display:none}.langs{margin-left:auto}}
 @media(max-width:960px){
  .hero .wrap,.two{grid-template-columns:1fr}
  .grid,.gal{grid-template-columns:1fr 1fr}
@@ -109,6 +110,7 @@ footer .copy{margin-left:auto}
  .grid,.gal,.steps,.stats{grid-template-columns:1fr}
  .wrap{padding:0 20px}
  nav .btn{display:none}
+ nav .kofi{display:none}
  h2{font-size:32px}
 }
 </style>
@@ -120,6 +122,7 @@ footer .copy{margin-left:auto}
     <a href="#" class="logo"><img src="assets/img/icon.png" alt="">Datialog</a>
     <div class="nav-links">
       <a href="#features" data-t="nav_features">Funciones</a>
+      <a href="#anyone" data-t="nav_any">Para todos</a>
       <a href="#video" data-t="nav_video">Vídeo</a>
       <a href="#how" data-t="nav_how">Cómo empezar</a>
       <a href="#requirements" data-t="nav_req">Requisitos</a>
@@ -128,6 +131,7 @@ footer .copy{margin-left:auto}
     <div class="langs" role="group" aria-label="Idioma">
       <button data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button>
     </div>
+    <a class="btn btn-s btn-sm kofi" href="https://ko-fi.com/datialog" target="_blank" rel="noopener" data-t="nav_kofi">☕ Invitar a un café</a>
     <a class="btn btn-p btn-sm dl" href="#" data-t="nav_dl">Descargar</a>
   </div>
 </nav>
@@ -169,12 +173,28 @@ footer .copy{margin-left:auto}
   </div>
 </section>
 
-<section class="alt" id="video">
+<section class="alt" id="anyone">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <div class="kicker" data-t="any_kicker">Sin barreras</div>
+      <h2 data-t="any_title">Da igual de dónde vengas.</h2>
+      <p class="sub" style="margin-bottom:26px" data-t="any_sub">Uses SPSS, Stata, R, MATLAB, Excel o nada, en Datialog no necesitas aprender otro lenguaje: pides el análisis con tus palabras. Y si algún día quieres dar el salto a Python, el código de cada resultado está ahí.</p>
+      <div class="chips"><span class="chip">SPSS</span><span class="chip">Stata</span><span class="chip">R</span><span class="chip">MATLAB</span><span class="chip">Excel</span><span class="chip">SAS</span><span class="chip" data-t="any_none">Sin experiencia</span></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div class="card"><div class="bar"></div><h3 data-t="a1t">Abre tus archivos</h3><p data-t="a1p">Lee directamente archivos de Stata (.dta), SPSS (.sav) y SAS, con sus etiquetas, además de Excel, CSV, Parquet y JSON.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="a2t">Vuelve cuando quieras</h3><p data-t="a2p">Guarda los datos transformados en Stata, SPSS, Excel, CSV o Parquet para seguir con tu herramienta de siempre.</p></div>
+      <div class="card"><div class="bar"></div><h3 data-t="a3t">Aprende sin darte cuenta</h3><p data-t="a3p">Cada resultado muestra su código Python. Puedes copiarlo, editarlo en la consola o exportar el script completo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
   <div class="wrap">
     <div class="kicker" data-t="vid_kicker">Datialog en un minuto</div>
     <h2 data-t="vid_title">Míralo en acción.</h2>
     <p class="sub" data-t="vid_sub">Un recorrido rápido por lo que hace Datialog.</p>
-    <div class="video"><video controls preload="none" poster="assets/media/poster.jpg"><source src="assets/media/datialog-promo.mp4" type="video/mp4"></video></div>
+    <div class="video"><video id="promo" controls preload="none" poster="assets/media/poster.jpg" src="assets/media/datialog-promo.mp4"></video></div>
   </div>
 </section>
 
@@ -200,7 +220,7 @@ footer .copy{margin-left:auto}
       <div class="stat"><b>0</b><span data-t="s1">datos enviados a la nube por defecto</span></div>
       <div class="stat"><b>0 €</b><span data-t="s2">sin licencias ni suscripciones</span></div>
       <div class="stat"><b>3</b><span data-t="s3">idiomas: interfaz, resultados y peticiones</span></div>
-      <div class="stat"><b>6+</b><span data-t="s4">formatos: CSV, Excel, Parquet, JSON, Stata, SAS</span></div>
+      <div class="stat"><b>7</b><span data-t="s4">formatos: CSV, Excel, Parquet, JSON, Stata, SPSS y SAS</span></div>
     </div>
   </div>
 </section>
@@ -213,7 +233,7 @@ footer .copy{margin-left:auto}
     <div class="steps">
       <div class="step"><h3 data-t="st1t">Descarga</h3><p data-t="st1p">Descarga el instalador para Windows desde esta página.</p></div>
       <div class="step"><h3 data-t="st2t">Instala</h3><p data-t="st2p">Si Windows muestra «Windows protegió su PC», pulsa «Más información» y «Ejecutar de todas formas». Es habitual en programas nuevos.</p></div>
-      <div class="step"><h3 data-t="st3t">Carga tus datos</h3><p data-t="st3p">Arrastra un CSV, Excel, Parquet, JSON, Stata o SAS al panel lateral.</p></div>
+      <div class="step"><h3 data-t="st3t">Carga tus datos</h3><p data-t="st3p">Arrastra un CSV, Excel, Parquet, JSON, Stata, SPSS o SAS al panel lateral.</p></div>
       <div class="step"><h3 data-t="st4t">Pregunta</h3><p data-t="st4p">Escribe lo que quieres saber o usa los menús. El resultado llega al instante.</p></div>
     </div>
   </div>
@@ -280,10 +300,15 @@ footer .copy{margin-left:auto}
 </footer>
 
 <script>
-const DOWNLOAD = 'https://github.com/datialog-app/datialog-web/releases/latest/download/Datialog-2.7.4-Setup.exe';
+const DOWNLOAD = 'https://github.com/datialog-app/datialog-web/releases/latest/download/Datialog-Setup.exe';
 const T = {
 en: {
- nav_features:'Features',nav_video:'Video',nav_how:'Get started',nav_req:'Requirements',nav_guide:'Guide',nav_dl:'Download',
+ nav_any:'For everyone',any_kicker:'No barriers',any_title:'It doesn’t matter where you come from.',
+ any_sub:'Whether you use SPSS, Stata, R, MATLAB, Excel or nothing at all, you don’t need to learn another language: you ask for the analysis in your own words. And if you ever want to move to Python, the code behind every result is right there.',
+ any_none:'No experience',a1t:'Open your files',a1p:'Reads Stata (.dta), SPSS (.sav) and SAS files directly, with their labels, as well as Excel, CSV, Parquet and JSON.',
+ a2t:'Go back whenever you like',a2p:'Save transformed data as Stata, SPSS, Excel, CSV or Parquet to carry on with your usual tool.',
+ a3t:'Learn without noticing',a3p:'Every result shows its Python code. Copy it, edit it in the console or export the whole script.',
+ nav_features:'Features',nav_video:'Video',nav_how:'Get started',nav_req:'Requirements',nav_guide:'Guide',nav_dl:'Download',nav_kofi:'☕ Buy me a coffee',
  hero_kicker:'Data analysis in natural language',hero_title:'Talk to your data.',
  hero_lead:'Type what you want to know and Datialog works it out: statistics, charts and machine learning, with the Python code in plain view. No programming, and your data never leaves your computer.',
  chip_local:'100% local',chip_free:'Free, no sign-up',cta_dl:'Download for Windows',cta_video:'Watch the video',
@@ -295,16 +320,16 @@ en: {
  f4t:'Machine learning',f4p:'Classification and regression with train/test split, cross-validation, model comparison, variable importance and saved models.',
  f5t:'Ready-to-use charts',f5p:'Histograms, box plots, scatter, bar, line charts and heat maps. Customise colours and titles and download as PNG, SVG or PDF.',
  f6t:'Data preparation',f6p:'Filter, impute, create variables, bins and dummies, with undo and checkpoints. You decide whether a change goes to the current dataset or a new one.',
- vid_kicker:'Datialog in one minute',vid_title:'See it in action.',vid_sub:'A quick tour of what Datialog does (in Spanish).',
+ vid_kicker:'Datialog in one minute',vid_title:'See it in action.',vid_sub:'A quick tour of what Datialog does.',
  gal_kicker:'How it looks',gal_title:'Clear results, no code to write.',gal_sub:'Sortable tables, downloadable charts and models evaluated with standard metrics and charts.',
  g1:'Means by group, with the code that computes them.',g2:'Customisable, downloadable charts.',g3:'Full evaluation of a classification model.',
  priv_kicker:'Privacy',priv_title:'Your data stays on your computer.',
  priv_sub:'Datialog runs locally. AI is optional: use a model on your own machine with Ollama or, if you choose, ChatGPT, Claude, Gemini or Groq with your key. In safe mode, AI-proposed code never runs without your permission, and libraries are never installed without asking.',
- s1:'data sent to the cloud by default',s2:'no licences or subscriptions',s3:'languages: interface, results and requests',s4:'formats: CSV, Excel, Parquet, JSON, Stata, SAS',
+ s1:'data sent to the cloud by default',s2:'no licences or subscriptions',s3:'languages: interface, results and requests',s4:'formats: CSV, Excel, Parquet, JSON, Stata, SPSS and SAS',
  how_kicker:'Get started',how_title:'Up and running in two minutes.',how_sub:'A single installer with everything included. No need to install Python or anything else.',
  st1t:'Download',st1p:'Download the Windows installer from this page.',
  st2t:'Install',st2p:'If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. This is common with new programs.',
- st3t:'Load your data',st3p:'Drag a CSV, Excel, Parquet, JSON, Stata or SAS file onto the side panel.',
+ st3t:'Load your data',st3p:'Drag a CSV, Excel, Parquet, JSON, Stata, SPSS or SAS file onto the side panel.',
  st4t:'Ask',st4p:'Type what you want to know or use the menus. The result arrives instantly.',
  who_kicker:'Who it is for',who_title:'For anyone who works with data.',
  w1t:'Students',w1p:'Practise statistics without fighting the syntax, and learn by seeing the code behind every result.',
@@ -318,7 +343,12 @@ en: {
  ft_terms:'Terms of use',ft_priv:'Privacy',ft_contact:'Contact'
 },
 fr: {
- nav_features:'Fonctions',nav_video:'Vidéo',nav_how:'Démarrer',nav_req:'Configuration',nav_guide:'Guide',nav_dl:'Télécharger',
+ nav_any:'Pour tous',any_kicker:'Sans barrières',any_title:'Peu importe d’où vous venez.',
+ any_sub:'SPSS, Stata, R, MATLAB, Excel ou rien du tout : avec Datialog, inutile d’apprendre un autre langage, vous demandez l’analyse avec vos mots. Et si un jour vous voulez passer à Python, le code de chaque résultat est là.',
+ any_none:'Sans expérience',a1t:'Ouvrez vos fichiers',a1p:'Lit directement les fichiers Stata (.dta), SPSS (.sav) et SAS, avec leurs étiquettes, ainsi qu’Excel, CSV, Parquet et JSON.',
+ a2t:'Revenez quand vous voulez',a2p:'Enregistrez les données transformées en Stata, SPSS, Excel, CSV ou Parquet pour continuer avec votre outil habituel.',
+ a3t:'Apprenez sans y penser',a3p:'Chaque résultat affiche son code Python. Copiez-le, modifiez-le dans la console ou exportez le script complet.',
+ nav_features:'Fonctions',nav_video:'Vidéo',nav_how:'Démarrer',nav_req:'Configuration',nav_guide:'Guide',nav_dl:'Télécharger',nav_kofi:'☕ Offrir un café',
  hero_kicker:'Analyse de données en langage naturel',hero_title:'Parlez à vos données.',
  hero_lead:'Écrivez ce que vous voulez savoir et Datialog le calcule : statistiques, graphiques et apprentissage automatique, avec le code Python visible. Sans programmer et sans que vos données quittent votre ordinateur.',
  chip_local:'100 % local',chip_free:'Gratuit et sans inscription',cta_dl:'Télécharger pour Windows',cta_video:'Voir la vidéo',
@@ -330,16 +360,16 @@ fr: {
  f4t:'Apprentissage automatique',f4p:'Classification et régression avec partition apprentissage/test, validation croisée, comparaison de modèles, importance des variables et modèles enregistrés.',
  f5t:'Graphiques prêts à l’emploi',f5p:'Histogrammes, boîtes à moustaches, nuages de points, barres, lignes et cartes de chaleur. Personnalisez couleurs et titres et téléchargez en PNG, SVG ou PDF.',
  f6t:'Préparation des données',f6p:'Filtrez, imputez, créez des variables, des tranches et des indicatrices, avec annulation et points de contrôle. Vous choisissez si la modification va dans le jeu actuel ou dans un nouveau.',
- vid_kicker:'Datialog en une minute',vid_title:'Voyez-le en action.',vid_sub:'Un tour rapide de ce que fait Datialog (en espagnol).',
+ vid_kicker:'Datialog en une minute',vid_title:'Voyez-le en action.',vid_sub:'Un tour rapide de ce que fait Datialog.',
  gal_kicker:'À quoi il ressemble',gal_title:'Des résultats clairs, sans écrire de code.',gal_sub:'Tableaux triables, graphiques téléchargeables et modèles évalués avec des métriques et graphiques standard.',
  g1:'Moyennes par groupe, avec le code qui les calcule.',g2:'Graphiques personnalisables et téléchargeables.',g3:'Évaluation complète d’un modèle de classification.',
  priv_kicker:'Confidentialité',priv_title:'Vos données restent sur votre ordinateur.',
  priv_sub:'Datialog fonctionne en local. L’IA est facultative : utilisez un modèle sur votre propre machine avec Ollama ou, si vous le souhaitez, ChatGPT, Claude, Gemini ou Groq avec votre clé. En mode sûr, le code proposé par l’IA ne s’exécute jamais sans votre autorisation, et aucune bibliothèque n’est installée sans demander.',
- s1:'donnée envoyée au cloud par défaut',s2:'sans licence ni abonnement',s3:'langues : interface, résultats et requêtes',s4:'formats : CSV, Excel, Parquet, JSON, Stata, SAS',
+ s1:'donnée envoyée au cloud par défaut',s2:'sans licence ni abonnement',s3:'langues : interface, résultats et requêtes',s4:'formats : CSV, Excel, Parquet, JSON, Stata, SPSS et SAS',
  how_kicker:'Démarrer',how_title:'Opérationnel en deux minutes.',how_sub:'Un seul installateur, tout compris. Inutile d’installer Python ou autre chose.',
  st1t:'Téléchargez',st1p:'Téléchargez l’installateur Windows depuis cette page.',
  st2t:'Installez',st2p:'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis « Exécuter quand même ». C’est courant pour les nouveaux programmes.',
- st3t:'Chargez vos données',st3p:'Faites glisser un fichier CSV, Excel, Parquet, JSON, Stata ou SAS sur le panneau latéral.',
+ st3t:'Chargez vos données',st3p:'Faites glisser un fichier CSV, Excel, Parquet, JSON, Stata, SPSS ou SAS sur le panneau latéral.',
  st4t:'Demandez',st4p:'Écrivez ce que vous voulez savoir ou utilisez les menus. Le résultat arrive instantanément.',
  who_kicker:'Pour qui',who_title:'Pour tous ceux qui travaillent avec des données.',
  w1t:'Étudiants',w1p:'Pratiquez les statistiques sans vous battre avec la syntaxe, et apprenez en voyant le code de chaque résultat.',
@@ -363,6 +393,9 @@ function setLang(l){
   document.querySelectorAll('[data-t]').forEach(e => { const v = T[l][e.dataset.t]; if (v) e.textContent = v; });
   document.querySelectorAll('[data-img]').forEach(e => e.src = 'assets/img/' + l + '/' + e.dataset.img + '.webp');
   document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  const v = document.getElementById('promo'), sfx = l === 'es' ? '' : '-' + l;
+  const src = 'assets/media/datialog-promo' + sfx + '.mp4';
+  if (v && !v.src.endsWith(src)) { v.pause(); v.src = src; v.poster = 'assets/media/poster' + sfx + '.jpg'; }
   try { localStorage.setItem('datialog-lang', l); } catch (e) {}
 }
 document.querySelectorAll('.dl').forEach(a => a.href = DOWNLOAD);
